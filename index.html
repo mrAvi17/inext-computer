@@ -70,15 +70,15 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,24,.72);b
 .lang-toggle button.active{background:var(--grad);color:#fff}
 .nav-call{white-space:nowrap}
 /* hero */
-.hero{padding:128px 0 56px;background:
-  radial-gradient(900px 520px at 85% -10%,rgba(65,105,225,.5),transparent 60%),
-  radial-gradient(700px 460px at -10% 30%,rgba(179,157,219,.34),transparent 60%),
-  radial-gradient(560px 380px at 55% 115%,rgba(46,230,214,.2),transparent 60%),
-  linear-gradient(180deg,#05081A,#0A1130 70%,#101A3E)}
+.hero{padding:150px 0 84px;min-height:88vh;display:flex;align-items:center;background:
+  linear-gradient(92deg,rgba(5,8,26,.94) 0%,rgba(5,8,26,.82) 38%,rgba(10,17,48,.38) 68%,rgba(10,17,48,.18) 100%),
+  linear-gradient(0deg,rgba(16,26,62,.92),transparent 34%),
+  url("https://www.computerrepairltd.co.uk/wp-content/themes/computer/assets/images/homepage-v2/computer-repair-ltd-hero-background.webp") center right/cover no-repeat,
+  linear-gradient(180deg,#05081A,#0A1130)}
 .hero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.016) 0 1px,transparent 1px 4px);pointer-events:none}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center}
-.hero h1{font-size:clamp(2.15rem,4.6vw,3.55rem);margin:16px 0 14px}
-.hero p.lead{color:var(--muted);font-size:1.06rem;max-width:520px}
+.hero-grid{display:block;max-width:1180px;width:100%}.hero-grid>div{max-width:640px}
+.hero h1{font-size:clamp(2.4rem,5.2vw,4rem);margin:16px 0 14px;text-shadow:0 4px 34px rgba(0,0,0,.55)}
+.hero p.lead{color:#E6EAF6;font-size:1.08rem;max-width:540px;text-shadow:0 2px 18px rgba(0,0,0,.6)}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 26px}
 .hero-points{display:flex;flex-wrap:wrap;gap:10px 22px;color:var(--muted);font-size:.9rem}
 .hero-points span::before{content:"✓ ";color:var(--neon);font-weight:700}
@@ -207,7 +207,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
   .fc1{left:6px}.fc2{right:6px}
 }
 @media(max-width:560px){
-  section{padding:48px 0}.hero{padding-top:104px}
+  section{padding:48px 0}.hero{padding:118px 0 64px;min-height:82vh;background-position:center,center,72% center,center}
   .svc-grid,.steps,.grid2{grid-template-columns:1fr}.fault-btns{grid-template-columns:1fr 1fr}.fault-btn img{height:76px}
   .nav-call{display:none}.logo small{display:none}
   .panel,.visit-info,.chip-band{padding:22px}
@@ -413,19 +413,6 @@ body.admin-mode .mobile-bar,body.admin-mode .back-top{display:none!important}
         <span data-i18n="point1">Free diagnosis on repair</span>
         <span data-i18n="point2">Estimate before work begins</span>
         <span data-i18n="point3">Live ticket tracking</span>
-      </div>
-    </div>
-    <div class="hero-art">
-      <div class="float-chip fc1">⚡ <span data-i18n="chip1">Same-day</span> <b data-i18n="chip1b">many repairs</b></div>
-      <div class="float-chip fc2">✓ <span data-i18n="chip2">Chip-level</span> <b data-i18n="chip2b">motherboard repair</b></div>
-      <div class="hero-card">
-        <div class="scanline"></div>
-        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1600&auto=format&fit=crop" alt="Technician repairing a laptop motherboard at a workbench" fetchpriority="high"></div>
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.86rem;color:var(--muted)">
-          <span>✓ <span data-i18n="diag1">Diagnosis first</span></span>
-          <span>✓ <span data-i18n="diag2">Clear estimate</span></span>
-          <span>✓ <span data-i18n="diag3">Status on WhatsApp</span></span>
-        </div>
       </div>
     </div>
   </div>
