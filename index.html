@@ -107,7 +107,7 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,24,.72);b
 .fault-btn img{width:100%;height:96px;object-fit:cover;display:block}
 .fault-btn .fb-label{display:block;padding:12px 14px 14px}
 .fault-btn:hover{transform:translateY(-2px)}
-.fault-btn.active{border-color:var(--neon);background:rgba(46,230,214,.1);box-shadow:0 0 0 3px rgba(46,230,214,.14)}
+.fault-btn.active{border-color:rgba(46,230,214,.75)}
 .fault-btn b{font-weight:600;font-size:.98rem}
 .fault-panel{padding:26px}
 .fault-panel h3{font-size:1.45rem;margin-bottom:8px}
@@ -242,6 +242,131 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
 .visit-photo img{width:100%;height:210px;object-fit:cover;display:block}
 footer{background:linear-gradient(180deg,rgba(5,8,26,.93),rgba(5,8,26,.97)),url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
 @media(max-width:560px){.hero-photo img{height:240px}.img-banner img{height:190px}.panel-img{margin:-22px -22px 18px;width:calc(100% + 44px)}}
+
+/* ===== creative premium pass ===== */
+html{scroll-padding-top:86px}
+::selection{background:rgba(46,230,214,.35);color:#fff}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#0A1130}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--lav),var(--royal),var(--neon));border-radius:99px;border:2px solid #0A1130}
+:focus-visible{outline:2px solid var(--neon);outline-offset:3px;border-radius:6px}
+/* nav underline */
+.nav-links a{position:relative;padding:4px 0;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .28s ease}
+.nav-links a:hover::after{transform:scaleX(1)}
+/* headline shimmer */
+.grad-text{background:linear-gradient(92deg,var(--lav),var(--royal) 35%,var(--neon) 60%,var(--lav) 90%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shimmer 7s ease-in-out infinite}
+@keyframes shimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+/* hero cinematic */
+.hero-photo img{animation:kenburns 16s ease-in-out infinite alternate;will-change:transform}
+@keyframes kenburns{from{transform:scale(1.02) translateY(0)}to{transform:scale(1.14) translateY(-10px)}}
+.hero-card{transition:transform .35s ease,box-shadow .35s ease}
+.hero-card:hover{box-shadow:0 26px 70px rgba(0,0,0,.5),0 0 0 1px rgba(46,230,214,.25)}
+.float-chip{animation:floaty 5.2s ease-in-out infinite}
+.fc2{animation-delay:1.4s}
+@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.scroll-cue{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:3;width:26px;height:42px;border:2px solid rgba(255,255,255,.4);border-radius:16px;display:block}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:5px;height:9px;margin-left:-2.5px;border-radius:4px;background:var(--neon);animation:cue 1.9s ease-in-out infinite}
+@keyframes cue{0%{transform:translateY(0);opacity:1}70%{transform:translateY(14px);opacity:0}100%{transform:translateY(0);opacity:0}}
+/* buttons glow + shine */
+.btn{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:55%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);transition:left .55s ease;pointer-events:none}
+.btn:hover::after{left:130%}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-grad:hover{box-shadow:0 16px 42px rgba(65,105,225,.55)}
+/* marquee polish */
+.marquee{mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+/* staggered reveals */
+.reveal{opacity:0;transform:translateY(30px) scale(.985);filter:blur(5px);transition:opacity .75s cubic-bezier(.22,.8,.3,1),transform .75s cubic-bezier(.22,.8,.3,1),filter .75s ease}
+.reveal.in{opacity:1;transform:none;filter:none}
+.sec-head .eyebrow::before{transition:width .8s ease .15s}
+.sec-head.in .eyebrow::before{width:52px}
+.svc-grid .svc,.steps .step,.fault-btns .fault-btn,.chip-stats>div{opacity:0;transform:translateY(26px);transition:opacity .65s ease,transform .65s cubic-bezier(.22,.8,.3,1),border-color .25s,box-shadow .25s}
+.svc-grid.in .svc,.steps.in .step,.fault-btns.in .fault-btn,.chip-band.in .chip-stats>div{opacity:1;transform:none}
+.svc-grid.in .svc:nth-child(2),.steps.in .step:nth-child(2),.fault-btns.in .fault-btn:nth-child(2),.chip-band.in .chip-stats>div:nth-child(2){transition-delay:.08s}
+.svc-grid.in .svc:nth-child(3),.steps.in .step:nth-child(3),.fault-btns.in .fault-btn:nth-child(3),.chip-band.in .chip-stats>div:nth-child(3){transition-delay:.16s}
+.svc-grid.in .svc:nth-child(4),.steps.in .step:nth-child(4),.fault-btns.in .fault-btn:nth-child(4),.chip-band.in .chip-stats>div:nth-child(4){transition-delay:.24s}
+.svc-grid.in .svc:nth-child(5),.fault-btns.in .fault-btn:nth-child(5){transition-delay:.32s}
+.svc-grid.in .svc:nth-child(6),.fault-btns.in .fault-btn:nth-child(6){transition-delay:.4s}
+.svc-grid.in .svc:nth-child(7),.fault-btns.in .fault-btn:nth-child(7){transition-delay:.48s}
+.svc-grid.in .svc:nth-child(8),.fault-btns.in .fault-btn:nth-child(8){transition-delay:.56s}
+.settled .svc,.settled .step,.settled .fault-btn,.settled .chip-stats>div{transition-delay:0s!important}
+/* fault finder interactive */
+.fault-btn{position:relative;border-width:2px}
+.fault-btn img{transition:transform .5s ease,filter .5s ease}
+.fault-btn:hover{transform:translateY(-3px);border-color:rgba(46,230,214,.5);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.fault-btn:hover img{transform:scale(1.09)}
+.fault-btn:active{transform:translateY(-1px) scale(.99)}
+.fault-btn.active{border:2px solid rgba(46,230,214,.75);box-shadow:none}
+.fault-btn.active::after{content:"✓";position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:rgba(7,11,24,.72);color:var(--neon);border:1px solid rgba(46,230,214,.7);font-weight:700;font-size:.68rem;display:grid;place-items:center}
+@keyframes pop{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.fault-panel>*{animation:panelIn .5s cubic-bezier(.22,.8,.3,1) both}
+.fault-panel>*:nth-child(2){animation-delay:.06s}.fault-panel>*:nth-child(3){animation-delay:.12s}
+.fault-panel>*:nth-child(4){animation-delay:.18s}.fault-panel>*:nth-child(5){animation-delay:.24s}
+.fault-panel>*:nth-child(6){animation-delay:.3s}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.fault-meta b{animation:pop .5s ease .22s both;display:inline-block}
+/* service / step cards */
+.svc,.step{position:relative;will-change:transform}
+.svc .card-img,.step .card-img{transition:transform .55s ease}
+.svc:hover .card-img,.step:hover .card-img{transform:scale(1.07)}
+.svc::after,.step::after{content:"";position:absolute;top:0;left:-90%;width:60%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.14),transparent);transform:skewX(-18deg);transition:left .7s ease;pointer-events:none;z-index:2}
+.svc:hover::after,.step:hover::after{left:140%}
+.svc:hover,.step:hover{border-color:rgba(46,230,214,.55);box-shadow:0 20px 44px rgba(0,0,0,.42),0 0 24px rgba(65,105,225,.22)}
+.step{transition:transform .3s ease,border-color .25s,box-shadow .25s}
+.svc .ic{font-family:'Fraunces',serif;font-size:.95rem;font-weight:600;color:var(--neon)}
+/* chip band pulse */
+.chip-band::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(520px 260px at 78% 20%,rgba(46,230,214,.22),transparent 65%),radial-gradient(420px 240px at 12% 90%,rgba(179,157,219,.2),transparent 65%);animation:bandPulse 5.5s ease-in-out infinite}
+@keyframes bandPulse{0%,100%{opacity:.45}50%{opacity:1}}
+.chip-stats>div{transition:transform .3s ease,border-color .3s}
+.chip-stats>div:hover{transform:translateY(-4px);border-color:rgba(46,230,214,.55)}
+/* banners parallax-ready */
+.img-banner img{transform:scale(1.12);will-change:transform}
+.img-banner:hover .cap{transform:translateY(-3px)}
+.img-banner .cap{transition:transform .4s ease}
+/* artifacts drift */
+.orb{animation:drift 11s ease-in-out infinite alternate}
+.ring{border-style:dashed;animation:spinSlow 46s linear infinite}
+.ghost{animation:floaty 9s ease-in-out infinite}
+.chip-shape{animation:chipFloat 8s ease-in-out infinite}
+.circuit path{stroke-dasharray:6 7;animation:dashMove 3.2s linear infinite}
+.wave path{stroke-dasharray:5 8;animation:dashMove 4s linear infinite}
+@keyframes drift{from{transform:translate(0,0)}to{transform:translate(34px,22px)}}
+@keyframes spinSlow{to{transform:rotate(360deg)}}
+@keyframes chipFloat{0%,100%{transform:rotate(18deg) translateY(0)}50%{transform:rotate(26deg) translateY(-12px)}}
+@keyframes dashMove{to{stroke-dashoffset:-52}}
+/* section divider glow */
+#publicView section{border-top:1px solid rgba(179,157,219,.14)}
+#publicView .hero{border-top:0}
+/* panel / visit hover */
+.panel,.visit-info,.map-art{transition:transform .3s ease,border-color .3s,box-shadow .3s}
+.panel:hover,.visit-info:hover{border-color:rgba(179,157,219,.5);box-shadow:0 22px 48px rgba(0,0,0,.4)}
+/* mobile action bar + back to top */
+.mobile-bar{display:none}
+.back-top{position:fixed;right:18px;bottom:22px;z-index:60;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(13,20,48,.9);color:var(--neon);font-size:1.15rem;cursor:pointer;backdrop-filter:blur(8px);box-shadow:var(--shadow);opacity:0;pointer-events:none;transform:translateY(14px);transition:opacity .3s,transform .3s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+body.admin-mode .mobile-bar,body.admin-mode .back-top{display:none!important}
+@media(max-width:760px){
+  .scroll-cue{display:none}
+  body{padding-bottom:66px}
+  body.admin-mode{padding-bottom:0}
+  .mobile-bar{display:grid;grid-template-columns:1fr 1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(7,11,24,.92);backdrop-filter:blur(14px);border-top:1px solid rgba(179,157,219,.3);padding:9px 10px calc(9px + env(safe-area-inset-bottom))}
+  .mobile-bar a{display:flex;align-items:center;justify-content:center;gap:6px;font-weight:700;font-size:.9rem;padding:12px 6px;border-radius:13px;color:#fff}
+  .mobile-bar a:active{transform:scale(.97)}
+  .mb-call{background:rgba(255,255,255,.09);border:1px solid var(--line)}
+  .mb-wa{background:linear-gradient(92deg,var(--neon),var(--neon2));color:#000!important}
+  .mb-book{background:var(--grad)}
+  .back-top{bottom:86px;right:14px;width:44px;height:44px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reveal,.svc-grid .svc,.steps .step,.fault-btns .fault-btn,.chip-stats>div{opacity:1!important;transform:none!important;filter:none!important}
+  .img-banner img{transform:none}
+  .scroll-cue{display:none}
+}
+@media print{.mobile-bar,.back-top,.scroll-cue{display:none!important}body{padding-bottom:0}}
+
 </style>
 </head>
 <body>
@@ -297,13 +422,14 @@ footer{background:linear-gradient(180deg,rgba(5,8,26,.93),rgba(5,8,26,.97)),url(
         <div class="scanline"></div>
         <div class="hero-photo"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1600&auto=format&fit=crop" alt="Technician repairing a laptop motherboard at a workbench" fetchpriority="high"></div>
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.86rem;color:var(--muted)">
-          <span>🔍 <span data-i18n="diag1">Diagnosis first</span></span>
-          <span>🧾 <span data-i18n="diag2">Clear estimate</span></span>
-          <span>📱 <span data-i18n="diag3">Status on WhatsApp</span></span>
+          <span>✓ <span data-i18n="diag1">Diagnosis first</span></span>
+          <span>✓ <span data-i18n="diag2">Clear estimate</span></span>
+          <span>✓ <span data-i18n="diag3">Status on WhatsApp</span></span>
         </div>
       </div>
     </div>
   </div>
+  <a class="scroll-cue" href="#fault" aria-label="Scroll to Fault Finder"></a>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack"></div></div>
@@ -361,7 +487,7 @@ footer{background:linear-gradient(180deg,rgba(5,8,26,.93),rgba(5,8,26,.97)),url(
       </div>
       <div class="chip-stats" style="position:relative;z-index:2">
         <div><b data-i18n="stat1b">Same day</b><span data-i18n="stat1">many common repairs</span></div>
-        <div><b>7</b><span data-i18n="stat2">live status stages on your ticket</span></div>
+        <div><b data-count="7">7</b><span data-i18n="stat2">live status stages on your ticket</span></div>
         <div><b data-i18n="stat3b">Estimate first</b><span data-i18n="stat3">work starts only after your approval</span></div>
         <div><b>Patna</b><span data-i18n="stat4">S.P. Verma Road workshop</span></div>
       </div>
@@ -449,7 +575,7 @@ footer{background:linear-gradient(180deg,rgba(5,8,26,.93),rgba(5,8,26,.97)),url(
     <div class="visit-grid reveal">
       <div class="card visit-info">
         <h3>I-Next Computer</h3>
-        <div class="vrow"><span class="ic">📍</span><div><small data-i18n="address">Address</small><b>1st Floor, Charkothiya, S.P. Verma Road,<br>Patna, Bihar — 800001</b></div></div>
+        <div class="vrow"><span class="ic">⌖</span><div><small data-i18n="address">Address</small><b>1st Floor, Charkothiya, S.P. Verma Road,<br>Patna, Bihar — 800001</b></div></div>
         <div class="vrow"><span class="ic">☎</span><div><small data-i18n="phone">Phone / WhatsApp</small><b><a href="tel:+917909039179">+91 79090 39179</a></b></div></div>
         <div class="vrow"><span class="ic">✉</span><div><small>Email</small><b><a href="mailto:info@inextcomputer.in">info@inextcomputer.in</a></b></div></div>
         <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:22px">
@@ -489,6 +615,13 @@ footer{background:linear-gradient(180deg,rgba(5,8,26,.93),rgba(5,8,26,.97)),url(
   </div>
 </footer>
 
+
+<nav class="mobile-bar" aria-label="Quick actions">
+  <a class="mb-call" href="tel:+917909039179">☎ <span data-i18n="callShop">Call the Shop</span></a>
+  <a class="mb-wa" href="https://wa.me/917909039179?text=Hello%20I-Next%20Computer%2C%20I%20need%20laptop%20repair." target="_blank" rel="noopener">WhatsApp</a>
+  <a class="mb-book" href="#booking" data-i18n="bookRepair">Book a Repair</a>
+</nav>
+<button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 <div id="printArea"></div>
 <script>
 'use strict';
@@ -608,11 +741,11 @@ function renderMarquee(){
 }
 const SVC_IMGS=["https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1555617981-dac3880eac6e?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1619489646924-b4fce76b1db5?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=900&auto=format&fit=crop"];
 const SVC_ALTS=["Laptop screens with colourful displays", "Laptop on a desk ready for battery service", "Laptop charging on a desk", "Motherboard processor socket close-up", "Hand holding a fast external SSD drive", "RAM memory module close-up", "Laptop keyboard close-up", "Cooling fans inside a computer"];
-const FAULT_IMGS={black:["https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=1200&auto=format&fit=crop","Laptop display panels"],battery:["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop","Laptop needing battery service"],heat:["https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=1200&auto=format&fit=crop","Cooling fans and heatsink inside a computer"],slow:["https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=1200&auto=format&fit=crop","RAM module for a speed upgrade"],keys:["https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=1200&auto=format&fit=crop","Backlit laptop keyboard close-up"],charge:["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop","Laptop plugged in for charging repair"],dead:["https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop","Dead motherboard under chip-level diagnosis"],hinge:["https://images.unsplash.com/photo-1589561084283-930aa7b1ce50?q=80&w=1200&auto=format&fit=crop","Laptop hinge and body side view"]};
+const FAULT_IMGS={black:["https://www.slashgear.com/img/gallery/windows-showing-a-black-screen-heres-how-to-fix-it/l-intro-1742898192.jpg","Laptop with a completely black, switched-off screen"],battery:["https://www.bringingyourtechtolife.com/wp-content/uploads/byt2l/svc-laptop-repair/svc-laptop-repair-battery-replacement.webp","Technician replacing a laptop battery"],heat:["https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=1200&auto=format&fit=crop","Cooling fans and heatsink inside a computer"],slow:["https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=1200&auto=format&fit=crop","RAM module for a speed upgrade"],keys:["https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=1200&auto=format&fit=crop","Backlit laptop keyboard close-up"],charge:["https://spacehop.com/wp-content/uploads/2020/05/Depositphotos_359202468_s-2019.jpg","Laptop charger brick and plug connected to the laptop"],dead:["https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop","Dead motherboard under chip-level diagnosis"],hinge:["https://www.pcmarkservice.ro/media/images/196e911e-4d02-4175-8e0c-161b56aa762d/reparatii-balamale-laptop-1.webp","Broken laptop hinge mechanism close-up"]};
 function renderServices(){
   $('#svcGrid').innerHTML=S.services.map((s,i)=>`<div class="card svc">
     <img class="card-img" src="${SVC_IMGS[i%SVC_IMGS.length]}" alt="${esc(SVC_ALTS[i%SVC_ALTS.length])}" loading="lazy">
-    <div class="ic">${esc(s.icon||'🔧')}</div>
+    <div class="ic">${String(i+1).padStart(2,'0')}</div>
     <h3>${esc(LANG==='hi'?(s.nameHi||s.name):s.name)}</h3>
     <p>${esc(LANG==='hi'?(s.descHi||s.desc||''):s.desc||'')}</p>
     <div class="price">${money(s.price)} <small>${esc(t('starting'))}</small></div></div>`).join('');
@@ -686,9 +819,59 @@ function approveEstimate(){
   save();renderTrackResult(tk);
 }
 
-/* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+/* reveal on scroll + creative motion */
+const REDUCED=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FINE=window.matchMedia('(pointer: fine)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>e.target.classList.add('settled'),1500);}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
 $$('.reveal').forEach(el=>io.observe(el));
+/* animated counters */
+const cio=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;cio.unobserve(e.target);
+  const end=+e.target.dataset.count||0;if(REDUCED){e.target.textContent=end;return;}
+  const t0=performance.now(),dur=1100;
+  const tick=now=>{const k=Math.min(1,(now-t0)/dur),ease=1-Math.pow(1-k,3);
+    e.target.textContent=Math.round(end*ease);if(k<1)requestAnimationFrame(tick);};
+  requestAnimationFrame(tick);
+}),{threshold:.5});
+$$('[data-count]').forEach(el=>cio.observe(el));
+/* parallax drift (desktop, transform-only, rAF-throttled) */
+if(!REDUCED&&FINE&&window.innerWidth>760){
+  const layers=$$('.img-banner img').map(img=>({img,box:img.closest('.img-banner')}));
+  const heroArt=$('.hero-art');let ticking=false;
+  const parallax=()=>{
+    ticking=false;const vh=window.innerHeight;
+    layers.forEach(({img,box})=>{if(!box)return;const r=box.getBoundingClientRect();
+      if(r.bottom<0||r.top>vh)return;
+      const off=((r.top+r.height/2)-vh/2)/vh;
+      img.style.transform='scale(1.12) translateY('+(off*-22).toFixed(1)+'px)';});
+    if(heroArt&&window.scrollY<vh)heroArt.style.transform='translateY('+(window.scrollY*.06).toFixed(1)+'px)';
+  };
+  window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(parallax);}},{passive:true});
+  parallax();
+}
+/* subtle card tilt + magnetic primary CTA (pointer-fine only) */
+if(!REDUCED&&FINE){
+  document.addEventListener('mousemove',e=>{
+    const card=e.target.closest('.svc,.step');
+    $$('.svc,.step').forEach(c=>{if(c!==card&&c.style.transform)c.style.transform='';});
+    if(card){const r=card.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.transform='perspective(900px) rotateX('+(-y*4).toFixed(2)+'deg) rotateY('+(x*4).toFixed(2)+'deg) translateY(-4px)';}
+    const cta=e.target.closest('.hero-ctas .btn-neon');
+    if(cta){const r=cta.getBoundingClientRect();
+      cta.style.transform='translate('+((e.clientX-r.left-r.width/2)*.14).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.22).toFixed(1)+'px)';}
+  },{passive:true});
+  document.addEventListener('mouseout',e=>{
+    const cta=e.target.closest&&e.target.closest('.hero-ctas .btn-neon');
+    if(cta&&!cta.contains(e.relatedTarget))cta.style.transform='';
+  });
+}
+/* back to top */
+const backTop=$('#backTop');
+if(backTop){
+  window.addEventListener('scroll',()=>{backTop.classList.toggle('show',window.scrollY>650);},{passive:true});
+  backTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:REDUCED?'auto':'smooth'}));
+}
 
 /* ================= ADMIN (hidden #/admin route) ================= */
 const AT={en:{panel:'Admin Panel',dash:'Dashboard',tickets:'Tickets',bookings:'Bookings',services:'Services',printer:'Printer',whatsapp:'WhatsApp',logout:'Log out',createTicket:'Create Ticket',today:'Tickets today',pending:'Pending repairs',ready:'Ready for pickup',bookReq:'New booking requests'},
