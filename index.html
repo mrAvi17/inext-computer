@@ -8,7 +8,7 @@
 <meta name="description" content="I-Next Computer, New Dak Bungalow Road, Patna. Laptop repair first: chip-level repair, screen, battery, SSD/RAM upgrades. Book a repair and track it live with your ticket code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --lav:#B39DDB; --royal:#4169E1; --neon:#2EE6D6; --neon2:#7CFFB2;
@@ -530,6 +530,24 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
 @media(prefers-reduced-motion:reduce){#publicView section[class*="lift"] .artifacts *{animation:none!important}}
 /* footer gradual blend from light Visit section */
 footer{padding-top:96px;background:linear-gradient(180deg,#E9DFFF 0%,#C9A8C4 16%,#7A4A63 34%,#3A2340 52%,#2A1B0E 74%,#1A1008 100%);border-top:0}
+
+/* ===== service overlay headings: white bold sans over dark image (beats light-section dark h3 rule) ===== */
+#publicView section[class*="lift"] .svc h3{color:#fff!important;font-family:'Manrope',system-ui,sans-serif!important;font-weight:800;font-size:1.3rem;line-height:1.22;letter-spacing:.01em;text-shadow:0 2px 6px rgba(0,0,0,.9),0 4px 22px rgba(0,0,0,.85)}
+#publicView section[class*="lift"] .svc p{color:rgba(255,255,255,.95)!important;font-family:'Manrope',system-ui,sans-serif;text-shadow:0 1px 5px rgba(0,0,0,.9),0 3px 16px rgba(0,0,0,.8)}
+#publicView section[class*="lift"] .svc .price{color:#FFC46B!important}
+@media(max-width:760px){#publicView section[class*="lift"] .svc h3{font-size:1.1rem}}
+/* ===== orb long-press radial drag-to-select ===== */
+.contact-orb{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.orb-wrap{-webkit-touch-callout:none}
+body.orb-radial .contact-orb{transform:scale(1.15)}
+body.orb-radial .orb-action{transition:transform .22s cubic-bezier(.34,1.4,.64,1),opacity .2s,background .15s,box-shadow .15s,border-color .15s;transition-delay:0s!important}
+body.orb-open .orb-action.radial-hot{border-color:#2EE6D6;background:rgba(10,42,52,.96);box-shadow:0 0 0 2px rgba(46,230,214,.75),0 18px 44px rgba(0,0,0,.55),0 0 34px rgba(46,230,214,.55);z-index:3}
+body.orb-open .oa1.radial-hot{transform:translate(-6px,-82px) scale(1.16) rotate(0)}
+body.orb-open .oa2.radial-hot{transform:translate(-40px,-148px) scale(1.16) rotate(0)}
+body.orb-open .oa3.radial-hot{transform:translate(-86px,-212px) scale(1.16) rotate(0)}
+body.orb-open .oa4.radial-hot{transform:translate(-140px,-272px) scale(1.16) rotate(0)}
+body.orb-open .oa5.radial-hot{transform:translate(-202px,-326px) scale(1.16) rotate(0)}
+@media(max-width:760px){body.orb-open .oa4.radial-hot{transform:translate(-112px,-272px) scale(1.16) rotate(0)}body.orb-open .oa5.radial-hot{transform:translate(-162px,-326px) scale(1.16) rotate(0)}}
 </style>
 </head>
 <body>
@@ -791,7 +809,7 @@ footer{padding-top:96px;background:linear-gradient(180deg,#E9DFFF 0%,#C9A8C4 16%
   <a class="orb-action oa3" href="#booking"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i18n="bookRepair">Book a Repair</span></a>
   <a class="orb-action oa2" href="https://wa.me/917909039179?text=Hello%20I-Next%20Computer%2C%20I%20need%20laptop%20repair." target="_blank" rel="noopener"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span>WhatsApp</a>
   <a class="orb-action oa1" href="tel:+917909039179"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg></span><span data-i18n="callShop">Call the Shop</span></a>
-  <button class="contact-orb" id="contactOrb" type="button" aria-label="Call, WhatsApp, Book or Track" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm3.4 13.9c-.3.8-1.6 1.5-2.2 1.5-2.9.4-6.9-2.6-7.4-6.2-.1-.9.4-1.9 1-2.2.3-.2.7-.1.9.2l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.3 1.7 2.4 3 3l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.3.2.4.6.2.9Z"/></svg></button>
+  <button class="contact-orb" id="contactOrb" type="button" aria-label="Call, WhatsApp, Instagram, Book or Track. Tap to open, or press and hold and drag to choose" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm3.4 13.9c-.3.8-1.6 1.5-2.2 1.5-2.9.4-6.9-2.6-7.4-6.2-.1-.9.4-1.9 1-2.2.3-.2.7-.1.9.2l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.3 1.7 2.4 3 3l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.3.2.4.6.2.9Z"/></svg></button>
 </div>
 <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
 <div id="printArea"></div>
@@ -1043,10 +1061,59 @@ if(!REDUCED&&FINE){
 const contactOrb=$('#contactOrb');
 if(contactOrb){
   const setOrb=open=>{document.body.classList.toggle('orb-open',open);contactOrb.setAttribute('aria-expanded',open?'true':'false');};
-  contactOrb.addEventListener('click',()=>setOrb(!document.body.classList.contains('orb-open')));
-  $('#orbBackdrop').addEventListener('click',()=>setOrb(false));
-  document.querySelectorAll('.orb-action').forEach(a=>a.addEventListener('click',()=>setOrb(false)));
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOrb(false);});
+  const orbActions=[...document.querySelectorAll('.orb-action')];
+  /* Long-press radial drag-to-select: hold ~350ms opens arc, drag to highlight, release to activate. Short tap keeps normal toggle. */
+  let pressTimer=null,radial=false,hot=null,suppressClick=false,activePointer=null,lastX=0,lastY=0;
+  const vib=()=>{try{if(navigator.vibrate)navigator.vibrate(10);}catch(_){}};
+  const clearHot=()=>{orbActions.forEach(a=>a.classList.remove('radial-hot'));hot=null;};
+  const setHot=a=>{if(a===hot)return;clearHot();if(a){a.classList.add('radial-hot');hot=a;vib();}};
+  const hitTest=(x,y)=>{for(const a of orbActions){const r=a.getBoundingClientRect();if(x>=r.left-18&&x<=r.right+18&&y>=r.top-14&&y<=r.bottom+14)return a;}return null;};
+  const endRadial=()=>{radial=false;document.body.classList.remove('orb-radial');clearHot();};
+  const activate=a=>{const href=a.getAttribute('href')||'';
+    if(href.charAt(0)==='#'){const el=document.querySelector(href);if(el)el.scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});}
+    else if(href.indexOf('tel:')===0){window.location.href=href;}
+    else{window.open(href,'_blank','noopener');}};
+  contactOrb.addEventListener('pointerdown',e=>{
+    if(activePointer!==null)return;
+    if(e.pointerType==='mouse'&&e.button!==0)return;
+    activePointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;
+    try{contactOrb.setPointerCapture(e.pointerId);}catch(_){}
+    pressTimer=setTimeout(()=>{
+      if(activePointer!==e.pointerId)return;
+      radial=true;document.body.classList.add('orb-radial');setOrb(true);vib();
+      requestAnimationFrame(()=>{if(radial)setHot(hitTest(lastX,lastY));});
+    },350);
+  });
+  contactOrb.addEventListener('pointermove',e=>{
+    if(e.pointerId!==activePointer)return;
+    lastX=e.clientX;lastY=e.clientY;
+    if(!radial)return;
+    e.preventDefault();setHot(hitTest(e.clientX,e.clientY));
+  });
+  const releasePointer=(e,cancelled)=>{
+    if(e.pointerId!==activePointer)return;
+    activePointer=null;
+    if(pressTimer){clearTimeout(pressTimer);pressTimer=null;}
+    if(radial){
+      const target=cancelled?null:hot;
+      endRadial();setOrb(false);
+      suppressClick=true;setTimeout(()=>{suppressClick=false;},400);
+      if(target)activate(target);
+    }else if(cancelled){
+      suppressClick=true;setTimeout(()=>{suppressClick=false;},400);
+    }
+    /* short press: fall through, the click handler toggles the popup as before */
+  };
+  contactOrb.addEventListener('pointerup',e=>releasePointer(e,false));
+  contactOrb.addEventListener('pointercancel',e=>releasePointer(e,true));
+  contactOrb.addEventListener('contextmenu',e=>e.preventDefault());
+  contactOrb.addEventListener('click',()=>{
+    if(suppressClick){suppressClick=false;return;}
+    setOrb(!document.body.classList.contains('orb-open'));
+  });
+  $('#orbBackdrop').addEventListener('click',()=>{endRadial();setOrb(false);});
+  orbActions.forEach(a=>a.addEventListener('click',()=>setOrb(false)));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){endRadial();setOrb(false);}});
 }
 const backTop=$('#backTop');
 if(backTop){
