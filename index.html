@@ -399,6 +399,52 @@ body.admin-mode .orb-wrap,body.admin-mode .orb-backdrop{display:none!important}
 @media print{.orb-wrap,.orb-backdrop{display:none!important}}
 @media print{.mobile-bar,.back-top,.scroll-cue{display:none!important}body{padding-bottom:0}}
 
+
+/* ===== light saffron lower sections + inverse artifacts + hero video ===== */
+.hero{position:relative;overflow:hidden}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0}
+.hero-shade{position:absolute;inset:0;z-index:1;background:linear-gradient(92deg,rgba(5,8,26,.94) 0%,rgba(5,8,26,.84) 38%,rgba(10,17,48,.42) 68%,rgba(10,17,48,.22) 100%),linear-gradient(0deg,rgba(16,26,62,.92),transparent 36%)}
+.hero .artifacts{z-index:2}.hero-grid{position:relative;z-index:3}.hero .scroll-cue{z-index:3}
+@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
+#publicView section[class*="lift"]{--text:#2A1B0E;--muted:#6B5138;--faint:#96765A;--line:rgba(194,112,36,.28);--card:#FFFDF8;--card2:#FFF3DF;color:var(--text)}
+.lift1{background:linear-gradient(180deg,#FFF7E8,#FFEDD5)}
+.lift2{background:linear-gradient(180deg,#FFEDD5,#FFE9D2 55%,#FFF3E0)}
+.lift3{background:linear-gradient(180deg,#FFF3E0,#FFE4C7)}
+.lift4{background:linear-gradient(180deg,#FFE9D2,#FFF0DC 60%,#F3E9FF)}
+.lift5{background:linear-gradient(180deg,#F3E9FF,#FFEDD5 55%,#FFF7E8)}
+#publicView section[class*="lift"] h2,#publicView section[class*="lift"] h3{color:#2A1B0E}
+#publicView section[class*="lift"] .card{background:#FFFDF8;border:1px solid rgba(194,112,36,.24);box-shadow:0 18px 42px rgba(160,90,20,.13);backdrop-filter:none}
+#publicView section[class*="lift"] .eyebrow{color:#B45F06}
+#publicView section[class*="lift"] .fault-btn{color:#2A1B0E;background:#FFFDF8;border-color:rgba(194,112,36,.3);box-shadow:0 12px 28px rgba(160,90,20,.12)}
+#publicView section[class*="lift"] .fault-btn.active{border-color:#E07B12;box-shadow:0 0 0 2px rgba(224,123,18,.35)}
+#publicView section[class*="lift"] .fault-meta div,#publicView section[class*="lift"] .result-box{background:#FFF3DF;border-color:rgba(194,112,36,.28)}
+#publicView section[class*="lift"] .pipe{background:#FFF3DF;border-color:rgba(194,112,36,.25);color:#96765A}
+#publicView section[class*="lift"] .pipe.now{color:#fff}
+#publicView section[class*="lift"] input,#publicView section[class*="lift"] select,#publicView section[class*="lift"] textarea{color:#2A1B0E;background:#FFFFFF;border-color:rgba(194,112,36,.35)}
+#publicView section[class*="lift"] select option{background:#FFF7E8;color:#2A1B0E}
+#publicView section[class*="lift"] .btn-ghost{background:rgba(255,255,255,.65);color:#7A3E00;border-color:rgba(194,112,36,.45)}
+#publicView section[class*="lift"] .img-banner{border-color:rgba(194,112,36,.3);box-shadow:0 22px 48px rgba(160,90,20,.18)}
+#publicView section[class*="lift"] .img-banner .cap{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.65)}
+#publicView section[class*="lift"] .img-banner .cap small{color:rgba(255,255,255,.88)}
+#publicView section[class*="lift"] .map-art{background:linear-gradient(150deg,#FFE4C7,#FFF7E8);border-color:rgba(194,112,36,.3)}
+#publicView section[class*="lift"] .chip-band{background:linear-gradient(120deg,#FFFDF8,#FFE9D2 55%,#F3E9FF);border-color:rgba(194,112,36,.3);box-shadow:0 22px 48px rgba(160,90,20,.16)}
+#publicView section[class*="lift"] .chip-band::after{background:linear-gradient(100deg,rgba(255,247,232,.94),rgba(255,237,213,.78) 55%,rgba(243,233,255,.85))}
+#publicView section[class*="lift"] .chip-band .chip-bg{opacity:.2}
+#publicView section[class*="lift"] .chip-stats div{background:rgba(255,255,255,.82);border-color:rgba(194,112,36,.3)}
+#publicView section[class*="lift"] .svc .price,#publicView section[class*="lift"] .fault-meta b{color:#B45F06}
+/* inverse artifacts: dark-on-light */
+#publicView section[class*="lift"] .orb{opacity:.32;mix-blend-mode:multiply}
+#publicView section[class*="lift"] .ring{border-color:rgba(180,95,6,.3)}
+#publicView section[class*="lift"] .ghost{color:rgba(180,95,6,.09)}
+#publicView section[class*="lift"] .chip-shape{border-color:rgba(65,105,225,.35);background:rgba(255,255,255,.35)}
+#publicView section[class*="lift"] .circuit path,#publicView section[class*="lift"] .wave path{stroke:#C27024!important;opacity:.5}
+#publicView section[class*="lift"] .circuit circle,#publicView section[class*="lift"] .wave circle{fill:#4169E1!important;opacity:.55}
+footer{background:linear-gradient(180deg,#2A1B0E,#1A1008);color:#E8D5BE;border-top:1px solid rgba(224,123,18,.35)}
+footer b{color:#fff!important}
+.marquee{background:linear-gradient(90deg,#FFE4C7,#FFF3DF,#FFE4C7);border-block:1px solid rgba(194,112,36,.3)}
+.marquee-track{color:#7A4A16}
+#publicView section[class*="lift"] .svc .ic{color:#4169E1;background:linear-gradient(140deg,#FFE4C7,#F3E9FF)}
+#publicView section[class*="lift"] .vrow{border-bottom-color:rgba(194,112,36,.25)}
 </style>
 </head>
 <body>
@@ -430,6 +476,10 @@ body.admin-mode .orb-wrap,body.admin-mode .orb-backdrop{display:none!important}
 <div id="publicView">
 <!-- HERO -->
 <section class="hero" id="top">
+  <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://www.computerrepairltd.co.uk/wp-content/themes/computer/assets/images/homepage-v2/computer-repair-ltd-hero-background.webp" aria-hidden="true">
+    <source src="https://videos.pexels.com/video-files/9431253/9431253-hd_1920_1080_25fps.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade"></div>
   <div class="artifacts">
     <div class="orb" style="width:420px;height:420px;background:#4169E1;top:-160px;right:-80px"></div>
     <div class="orb" style="width:320px;height:320px;background:#B39DDB;bottom:-140px;left:-100px"></div>
@@ -792,7 +842,7 @@ function renderFaults(){
   const f=FAULTS.find(x=>x.id===activeFault)||FAULTS[0];
   const fimg=FAULT_IMGS[f.id]||FAULT_IMGS.dead;
   $('#faultPanel').innerHTML=`<img class="fault-img" src="${fimg[0]}" alt="${esc(fimg[1])}" loading="lazy"><h3>${esc(LANG==='hi'?f.hi:f.en)}</h3>
-    <p><b style="color:#fff">${esc(t('likelyFix'))}:</b> ${esc(LANG==='hi'?f.fixHi:f.fixEn)}</p>
+    <p><b>${esc(t('likelyFix'))}:</b> ${esc(LANG==='hi'?f.fixHi:f.fixEn)}</p>
     <div class="fault-meta">
       <div><small>${esc(t('indicativePrice'))}</small><b>${esc(f.price)}</b></div>
       <div><small>${esc(t('typicalTime'))}</small><b>${esc(LANG==='hi'?f.timeHi:f.timeEn)}</b></div>
