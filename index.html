@@ -548,12 +548,13 @@ body.orb-open .oa4.radial-hot{transform:translate(-140px,-272px) scale(1.16) rot
 body.orb-open .oa5.radial-hot{transform:translate(-202px,-326px) scale(1.16) rotate(0)}
 @media(max-width:760px){body.orb-open .oa4.radial-hot{transform:translate(-112px,-272px) scale(1.16) rotate(0)}body.orb-open .oa5.radial-hot{transform:translate(-162px,-326px) scale(1.16) rotate(0)}}
 
-/* ===== BIG HALF-MOON orb menu (tap + hold, same formation) =====
-   Arc radius 168px desktop / 128px mobile, angles 165/127.5/90/52.5/15 deg
-   (left-horizontal up over the top to right). Orb glides left on open so the
-   whole half-moon stays on-screen from its bottom-right home. */
+/* ===== C-ARC orb menu matching Avi sketch (tap + hold, same formation) =====
+   Big C / half-moon on LEFT-UP side of orb: arc bulges left, opens toward
+   orb at bottom-right, options spread top-to-bottom along left curve.
+   Radius 155px desktop / 128px mobile, angles 85/121/157/193/229 deg.
+   Orb does NOT glide left; it glides UP on open so lower options fit. */
 .orb-wrap{transition:transform .6s cubic-bezier(.34,1.4,.64,1)}
-body.orb-open .orb-wrap{transform:translateX(-150px)}
+body.orb-open .orb-wrap{transform:translateY(-105px)}
 .orb-arc{position:absolute;left:50%;top:50%;width:360px;height:360px;transform:translate(-50%,-50%) scale(.55);opacity:0;pointer-events:none;transition:transform .6s cubic-bezier(.34,1.4,.64,1),opacity .35s}
 body.orb-open .orb-arc{transform:translate(-50%,-50%) scale(1);opacity:1}
 .orb-action{left:50%;top:50%;right:auto;bottom:auto;width:64px;height:64px;padding:0;border:0;background:transparent;box-shadow:none;backdrop-filter:none;overflow:visible;transform:translate(-50%,-50%) scale(.25);transform-origin:center;transition:transform .6s cubic-bezier(.34,1.56,.64,1),opacity .3s}
@@ -566,23 +567,24 @@ body.orb-open .orb-action{transform:translate(calc(-50% + var(--x)),calc(-50% + 
 body.orb-open .orb-action.radial-hot{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.2);z-index:3}
 body.orb-open .orb-action.radial-hot .oa-ic{border-color:#2EE6D6;box-shadow:0 0 0 3px rgba(46,230,214,.8),0 20px 46px rgba(0,0,0,.6),0 0 42px rgba(46,230,214,.7)}
 body.orb-open .orb-action.radial-hot .oa-label{background:#2EE6D6;color:#04252B;border-color:#2EE6D6}
-.oa1{--x:-162px;--y:-44px;transition-delay:.02s}
-.oa2{--x:-102px;--y:-133px;transition-delay:.09s}
-.oa5{--x:0px;--y:-168px;transition-delay:.16s}
-.oa3{--x:102px;--y:-133px;transition-delay:.23s}
-.oa4{--x:162px;--y:-44px;transition-delay:.30s}
+.oa1{--x:14px;--y:-154px;transition-delay:.02s}
+.oa2{--x:-80px;--y:-133px;transition-delay:.09s}
+.oa5{--x:-143px;--y:-61px;transition-delay:.16s}
+.oa3{--x:-151px;--y:35px;transition-delay:.23s}
+.oa4{--x:-102px;--y:117px;transition-delay:.30s}
+.orb-action .oa-label{left:auto;right:calc(100% + 9px);top:50%;transform:translateY(-50%)}
 @media(max-width:760px){
-  body.orb-open .orb-wrap{transform:translateX(-112px)}
-  .orb-arc{width:274px;height:274px}
+  body.orb-open .orb-wrap{transform:translateY(-95px)}
+  .orb-arc{width:298px;height:298px}
   .orb-action{width:58px;height:58px}
   .orb-action .oa-ic{width:58px;height:58px}
   .orb-action svg{width:25px;height:25px}
   .oa-label{font-size:.68rem;padding:4px 8px}
-  .oa1{--x:-124px;--y:-33px}
-  .oa2{--x:-78px;--y:-102px}
-  .oa5{--x:0px;--y:-128px}
-  .oa3{--x:78px;--y:-102px}
-  .oa4{--x:124px;--y:-33px}
+  .oa1{--x:11px;--y:-128px}
+  .oa2{--x:-66px;--y:-110px}
+  .oa5{--x:-118px;--y:-50px}
+  .oa3{--x:-125px;--y:29px}
+  .oa4{--x:-84px;--y:97px}
 }
 @media(prefers-reduced-motion:reduce){.orb-wrap,.orb-arc,.orb-action{transition-duration:.01s}}
 </style>
@@ -841,12 +843,12 @@ body.orb-open .orb-action.radial-hot .oa-label{background:#2EE6D6;color:#04252B;
 
 <div class="orb-backdrop" id="orbBackdrop"></div>
 <div class="orb-wrap" id="orbWrap">
-  <svg class="orb-arc" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="168" fill="none" stroke="rgba(179,157,219,.55)" stroke-width="2" stroke-dasharray="440 616" stroke-linecap="round" transform="rotate(195 180 180)"/></svg>
+  <svg class="orb-arc" viewBox="0 0 360 360" aria-hidden="true"><circle cx="180" cy="180" r="155" fill="none" stroke="rgba(179,157,219,.55)" stroke-width="2" stroke-dasharray="390 584" stroke-linecap="round" transform="rotate(131 180 180)"/></svg>
   <a class="orb-action oa5" href="https://www.instagram.com/inextcomputer01/" target="_blank" rel="noopener"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></span><span class="oa-label">Instagram</span></a>
   <a class="orb-action oa4" href="#tracking"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span class="oa-label" data-i18n="orbTrack">Track</span></a>
   <a class="orb-action oa3" href="#booking"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span class="oa-label" data-i18n="orbBook">Book</span></a>
   <a class="orb-action oa2" href="https://wa.me/917909039179?text=Hello%20I-Next%20Computer%2C%20I%20need%20laptop%20repair." target="_blank" rel="noopener"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span><span class="oa-label">WhatsApp</span></a>
-  <a class="orb-action oa1" href="tel:+917909039179"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg></span><span data-i18n="callShop">Call the Shop</span></a>
+  <a class="orb-action oa1" href="tel:+917909039179"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 10a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.9.7a2 2 0 0 1 1.6 1.9Z"/></svg></span><span class="oa-label" data-i18n="orbCall">Call</span></a>
   <button class="contact-orb" id="contactOrb" type="button" aria-label="Call, WhatsApp, Instagram, Book or Track. Tap to open, or press and hold and drag to choose" aria-expanded="false"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm3.4 13.9c-.3.8-1.6 1.5-2.2 1.5-2.9.4-6.9-2.6-7.4-6.2-.1-.9.4-1.9 1-2.2.3-.2.7-.1.9.2l.8 1.6c.1.3 0 .6-.2.8l-.5.5c.6 1.3 1.7 2.4 3 3l.5-.5c.2-.2.5-.3.8-.2l1.6.8c.3.2.4.6.2.9Z"/></svg></button>
 </div>
 <button class="back-top" id="backTop" type="button" aria-label="Back to top">↑</button>
