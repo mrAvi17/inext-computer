@@ -135,9 +135,8 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,24,.72);b
 .chip-stats b{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:560;display:block}
 .chip-stats span{color:var(--muted);font-size:.86rem}
 /* process */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:step}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .step{padding:24px;position:relative}
-.step::before{counter-increment:step;content:"0" counter(step);font-family:'Fraunces',serif;font-size:2rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;margin-bottom:10px}
 .step h3{font-family:'Manrope',sans-serif;font-weight:600;font-size:1rem;margin-bottom:6px}
 .step p{color:var(--muted);font-size:.9rem}
 /* tracking + booking */
@@ -230,7 +229,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
 .card-img{width:calc(100% + 44px);max-width:none;height:150px;object-fit:cover;display:block;margin:-22px -22px 16px;border-radius:18px 18px 0 0}
 .svc{overflow:hidden}
 .step{overflow:hidden}
-.step .card-img{margin:-24px -24px 14px;width:calc(100% + 48px);height:132px}
+.step .card-img{margin:-24px -24px 16px;width:calc(100% + 48px);height:196px;object-fit:cover}
 .panel-img{width:calc(100% + 56px);max-width:none;height:170px;object-fit:cover;display:block;margin:-28px -28px 20px;border-radius:18px 18px 0 0}
 .panel{overflow:hidden}
 .fault-img{width:calc(100% + 52px);max-width:none;height:190px;object-fit:cover;display:block;margin:-26px -26px 18px;border-radius:18px 18px 0 0}
@@ -693,7 +692,7 @@ body.orb-open .orb-action.radial-hot .oa-label{background:#2EE6D6;color:#04252B;
     <div class="orb" style="width:380px;height:380px;background:#B39DDB;top:-140px;right:-110px"></div>
     <div class="chip-shape" style="bottom:60px;left:3%"></div>
     <div class="ring" style="width:300px;height:300px;left:-130px;bottom:-90px"></div>
-    <svg class="wave" style="right:3%;top:26px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 0 75 35 T150 35 T225 35 T300 35" stroke="#2EE6D6" fill="none" stroke-width="2"/></svg><div class="ghost lav" style="right:1%;bottom:-46px">02</div><div class="dots lav" style="width:192px;height:168px;right:2%;top:120px"></div><div class="cross lav" style="left:5%;top:52px"></div><div class="cross saf" style="right:38%;bottom:36px;width:20px;height:20px"></div><div class="bar" style="width:190px;left:2%;top:38%"></div><svg class="circuit" style="left:1%;bottom:14px" width="360" height="170" viewBox="0 0 360 170"><g fill="none"><path d="M0 140h110l36-44h96l32-40h86"/><path d="M0 78h74l30 30h88"/><circle cx="110" cy="140" r="6" fill="#4169E1"/><circle cx="242" cy="96" r="6" fill="#E07B12"/><circle cx="74" cy="78" r="6" fill="#7A4FB5"/></g></svg>
+    <svg class="wave" style="right:3%;top:26px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 0 75 35 T150 35 T225 35 T300 35" stroke="#2EE6D6" fill="none" stroke-width="2"/></svg><div class="ghost lav" style="right:1%;bottom:-46px">✦</div><div class="dots lav" style="width:192px;height:168px;right:2%;top:120px"></div><div class="cross lav" style="left:5%;top:52px"></div><div class="cross saf" style="right:38%;bottom:36px;width:20px;height:20px"></div><div class="bar" style="width:190px;left:2%;top:38%"></div><svg class="circuit" style="left:1%;bottom:14px" width="360" height="170" viewBox="0 0 360 170"><g fill="none"><path d="M0 140h110l36-44h96l32-40h86"/><path d="M0 78h74l30 30h88"/><circle cx="110" cy="140" r="6" fill="#4169E1"/><circle cx="242" cy="96" r="6" fill="#E07B12"/><circle cx="74" cy="78" r="6" fill="#7A4FB5"/></g></svg>
   </div>
   <div class="wrap">
     <div class="sec-head reveal">
@@ -731,7 +730,7 @@ body.orb-open .orb-action.radial-hot .oa-label{background:#2EE6D6;color:#04252B;
 <section class="lift2" id="process">
   <div class="artifacts">
     <div class="orb" style="width:300px;height:300px;background:#2EE6D6;bottom:-150px;right:8%;opacity:.28"></div>
-    <div class="ghost" style="right:2%;top:-26px">4</div>
+    <div class="ghost" style="right:2%;top:-26px">◎</div>
     <svg class="circuit" style="left:3%;top:20px" width="240" height="120" viewBox="0 0 260 140"><g stroke="#B39DDB" fill="none"><path d="M0 30h90l28 34h80l24 30h38"/><circle cx="90" cy="30" r="4" fill="#B39DDB"/></g></svg><div class="dots" style="width:192px;height:144px;right:2%;bottom:20px"></div><div class="ring" style="width:320px;height:320px;right:-140px;top:-120px"></div><div class="chip-shape" style="left:2%;bottom:44px"></div><div class="cross lav" style="left:46%;top:36px"></div><div class="cross saf" style="right:12%;bottom:64px;width:20px;height:20px"></div><svg class="wave" style="right:2%;bottom:16px" width="380" height="84" viewBox="0 0 380 84"><path d="M0 42 Q48 82 95 42 T190 42 T285 42 T380 42" fill="none"/><path d="M0 18 Q48 54 95 18 T190 18 T285 18 T380 18" fill="none" opacity=".6"/></svg>
   </div>
   <div class="wrap">
@@ -754,7 +753,7 @@ body.orb-open .orb-action.radial-hot .oa-label{background:#2EE6D6;color:#04252B;
     <div class="orb" style="width:360px;height:360px;background:#4169E1;top:-130px;left:38%"></div>
     <div class="ring" style="width:440px;height:440px;left:-190px;bottom:-190px"></div>
     <div class="chip-shape" style="top:54px;right:4%"></div>
-    <svg class="wave" style="left:4%;bottom:22px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 70 75 35 T150 35 T225 35 T300 35" stroke="#B39DDB" fill="none" stroke-width="2"/></svg><div class="ghost" style="right:1%;top:-34px">05</div><div class="dots lav" style="width:216px;height:144px;left:2%;top:90px"></div><div class="arc" style="width:260px;height:260px;right:-120px;bottom:-110px"></div><div class="cross roy" style="right:6%;top:120px"></div><div class="cross saf" style="left:48%;bottom:30px;width:20px;height:20px"></div><div class="bar" style="width:170px;right:3%;top:44%"></div><svg class="circuit lav" style="right:1%;bottom:10px" width="350" height="165" viewBox="0 0 350 165"><g fill="none"><path d="M350 132H238l-36-42H104l-30-36H0"/><path d="M350 70h-82l-30 30h-92"/><circle cx="238" cy="132" r="6" fill="#E07B12"/><circle cx="104" cy="90" r="6" fill="#4169E1"/></g></svg>
+    <svg class="wave" style="left:4%;bottom:22px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 70 75 35 T150 35 T225 35 T300 35" stroke="#B39DDB" fill="none" stroke-width="2"/></svg><div class="ghost" style="right:1%;top:-34px">✧</div><div class="dots lav" style="width:216px;height:144px;left:2%;top:90px"></div><div class="arc" style="width:260px;height:260px;right:-120px;bottom:-110px"></div><div class="cross roy" style="right:6%;top:120px"></div><div class="cross saf" style="left:48%;bottom:30px;width:20px;height:20px"></div><div class="bar" style="width:170px;right:3%;top:44%"></div><svg class="circuit lav" style="right:1%;bottom:10px" width="350" height="165" viewBox="0 0 350 165"><g fill="none"><path d="M350 132H238l-36-42H104l-30-36H0"/><path d="M350 70h-82l-30 30h-92"/><circle cx="238" cy="132" r="6" fill="#E07B12"/><circle cx="104" cy="90" r="6" fill="#4169E1"/></g></svg>
   </div>
   <div class="wrap">
     <div class="sec-head reveal">
