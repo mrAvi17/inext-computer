@@ -216,6 +216,31 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}.reveal{opacity:1;transform:none}
 }
+
+/* imagery */
+.hero::before{content:"";position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat;opacity:.16;pointer-events:none}
+.hero-photo{position:relative;border-radius:18px;overflow:hidden}
+.hero-photo img{width:100%;height:340px;object-fit:cover;display:block}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,11,24,.05),rgba(7,11,24,.55));pointer-events:none}
+.img-banner{position:relative;border-radius:22px;overflow:hidden;margin-bottom:26px;border:1px solid var(--line);box-shadow:var(--shadow)}
+.img-banner img{width:100%;height:260px;object-fit:cover;display:block}
+.img-banner .cap{position:absolute;left:0;right:0;bottom:0;padding:44px 24px 18px;background:linear-gradient(180deg,transparent,rgba(5,8,26,.88));font-weight:600}
+.img-banner .cap small{display:block;color:var(--muted);font-weight:500}
+.card-img{width:calc(100% + 44px);max-width:none;height:150px;object-fit:cover;display:block;margin:-22px -22px 16px;border-radius:18px 18px 0 0}
+.svc{overflow:hidden}
+.step{overflow:hidden}
+.step .card-img{margin:-24px -24px 14px;width:calc(100% + 48px);height:132px}
+.panel-img{width:calc(100% + 56px);max-width:none;height:170px;object-fit:cover;display:block;margin:-28px -28px 20px;border-radius:18px 18px 0 0}
+.panel{overflow:hidden}
+.fault-img{width:calc(100% + 52px);max-width:none;height:190px;object-fit:cover;display:block;margin:-26px -26px 18px;border-radius:18px 18px 0 0}
+.fault-panel{overflow:hidden}
+.chip-band .chip-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.34}
+.chip-band::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(10,17,48,.88),rgba(27,40,88,.62) 55%,rgba(10,17,48,.78));pointer-events:none}
+.chip-band>*{position:relative;z-index:2}
+.visit-photo{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);margin-bottom:18px}
+.visit-photo img{width:100%;height:210px;object-fit:cover;display:block}
+footer{background:linear-gradient(180deg,rgba(5,8,26,.93),rgba(5,8,26,.97)),url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop') center/cover no-repeat}
+@media(max-width:560px){.hero-photo img{height:240px}.img-banner img{height:190px}.panel-img{margin:-22px -22px 18px;width:calc(100% + 44px)}}
 </style>
 </head>
 <body>
@@ -269,36 +294,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
       <div class="float-chip fc2">✓ <span data-i18n="chip2">Chip-level</span> <b data-i18n="chip2b">motherboard repair</b></div>
       <div class="hero-card">
         <div class="scanline"></div>
-        <svg viewBox="0 0 520 360" role="img" aria-label="Laptop under diagnostic scan" style="width:100%;height:auto;display:block">
-          <defs>
-            <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0" stop-color="#B39DDB"/><stop offset=".55" stop-color="#4169E1"/><stop offset="1" stop-color="#2EE6D6"/>
-            </linearGradient>
-            <linearGradient id="body" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#2A3A7D"/><stop offset="1" stop-color="#101A3E"/>
-            </linearGradient>
-          </defs>
-          <circle cx="260" cy="168" r="150" fill="none" stroke="rgba(179,157,219,.25)"/>
-          <circle cx="260" cy="168" r="112" fill="none" stroke="rgba(46,230,214,.2)" stroke-dasharray="4 8"/>
-          <rect x="118" y="52" width="284" height="196" rx="14" fill="#070B18" stroke="url(#scr)" stroke-width="3"/>
-          <rect x="134" y="68" width="252" height="164" rx="8" fill="rgba(65,105,225,.16)"/>
-          <g stroke="rgba(46,230,214,.55)" fill="none">
-            <path d="M160 200h70l24-34h60l20-26h46"/><path d="M160 110h52l20 22h66"/>
-            <circle cx="160" cy="200" r="4" fill="#2EE6D6"/><circle cx="380" cy="140" r="4" fill="#B39DDB"/>
-            <circle cx="298" cy="132" r="4" fill="#2EE6D6"/>
-          </g>
-          <rect x="228" y="112" width="64" height="64" rx="10" fill="none" stroke="url(#scr)" stroke-width="2.5"/>
-          <rect x="246" y="130" width="28" height="28" rx="5" fill="rgba(46,230,214,.25)"/>
-          <g stroke="rgba(179,157,219,.8)" stroke-width="2">
-            <path d="M240 112v-14M260 112v-14M280 112v-14M240 190v-14M260 190v-14M280 190v-14"/>
-            <path d="M228 126h-14M228 144h-14M228 162h-14M306 126h-14M306 144h-14M306 162h-14"/>
-          </g>
-          <path d="M92 262h336l26 44a10 10 0 0 1-9 15H75a10 10 0 0 1-9-15z" fill="url(#body)" stroke="rgba(179,157,219,.5)"/>
-          <g fill="rgba(255,255,255,.14)">
-            <rect x="150" y="276" width="220" height="9" rx="4"/><rect x="166" y="292" width="188" height="9" rx="4"/>
-          </g>
-          <rect x="226" y="306" width="68" height="8" rx="4" fill="rgba(46,230,214,.4)"/>
-        </svg>
+        <div class="hero-photo"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1600&auto=format&fit=crop" alt="Technician repairing a laptop motherboard at a workbench" fetchpriority="high"></div>
         <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:.86rem;color:var(--muted)">
           <span>🔍 <span data-i18n="diag1">Diagnosis first</span></span>
           <span>🧾 <span data-i18n="diag2">Clear estimate</span></span>
@@ -325,6 +321,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
       <h2 data-i18n="faultH">What is your laptop doing?</h2>
       <p data-i18n="faultP">Pick the symptom. We will show the likely fix, an indicative price range and typical time — final price is always confirmed after diagnosis.</p>
     </div>
+    <div class="img-banner reveal"><img src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?q=80&w=1600&auto=format&fit=crop" alt="Electronics components and diagnostic tools laid out on a repair bench" loading="lazy"><div class="cap"><span data-i18n="faultCap">Real diagnosis, not guesswork</span><small data-i18n="faultCapSub">Board-level testing before any part is replaced</small></div></div>
     <div class="fault-grid">
       <div class="fault-btns reveal" id="faultBtns"></div>
       <div class="card fault-panel reveal" id="faultPanel"></div>
@@ -353,7 +350,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
 <!-- CHIP LEVEL -->
 <section class="lift3" style="padding:26px 0 64px">
   <div class="wrap">
-    <div class="chip-band reveal">
+    <div class="chip-band reveal"><img class="chip-bg" src="https://images.unsplash.com/photo-1562408590-e32931084e23?q=80&w=1600&auto=format&fit=crop" alt="Close-up of a laptop motherboard circuit board" loading="lazy">
       <div class="artifacts"><div class="ring" style="width:360px;height:360px;right:-120px;top:-160px"></div><div class="ghost" style="right:4%;bottom:-52px;font-size:8rem">µ</div></div>
       <div style="position:relative;z-index:2">
         <span class="eyebrow" data-i18n="chipEyebrow">Chip-level repair</span>
@@ -384,10 +381,10 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
       <h2 data-i18n="procH">From drop-off to done, in the open.</h2>
     </div>
     <div class="steps reveal">
-      <div class="card step"><h3 data-i18n="step1h">Book or walk in</h3><p data-i18n="step1p">Book online, on WhatsApp, or just bring the laptop to the shop.</p></div>
-      <div class="card step"><h3 data-i18n="step2h">Diagnosis &amp; estimate</h3><p data-i18n="step2p">We find the real fault and share a clear estimate. Nothing starts without your approval.</p></div>
-      <div class="card step"><h3 data-i18n="step3h">Repair &amp; testing</h3><p data-i18n="step3p">Repair at chip level where needed, then full testing before we call it ready.</p></div>
-      <div class="card step"><h3 data-i18n="step4h">Track &amp; collect</h3><p data-i18n="step4p">Follow your ticket live, get WhatsApp updates, collect with a proper bill.</p></div>
+      <div class="card step"><img class="card-img" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=900&auto=format&fit=crop" alt="Customer discussing a laptop repair" loading="lazy"><h3 data-i18n="step1h">Book or walk in</h3><p data-i18n="step1p">Book online, on WhatsApp, or just bring the laptop to the shop.</p></div>
+      <div class="card step"><img class="card-img" src="https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?q=80&w=900&auto=format&fit=crop" alt="Diagnostic components and tools on a bench" loading="lazy"><h3 data-i18n="step2h">Diagnosis &amp; estimate</h3><p data-i18n="step2p">We find the real fault and share a clear estimate. Nothing starts without your approval.</p></div>
+      <div class="card step"><img class="card-img" src="https://images.unsplash.com/photo-1555617981-dac3880eac6e?q=80&w=900&auto=format&fit=crop" alt="Processor and motherboard socket during repair" loading="lazy"><h3 data-i18n="step3h">Repair &amp; testing</h3><p data-i18n="step3p">Repair at chip level where needed, then full testing before we call it ready.</p></div>
+      <div class="card step"><img class="card-img" src="https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=900&auto=format&fit=crop" alt="Tracking a repair update on a smartphone" loading="lazy"><h3 data-i18n="step4h">Track &amp; collect</h3><p data-i18n="step4p">Follow your ticket live, get WhatsApp updates, collect with a proper bill.</p></div>
     </div>
   </div>
 </section>
@@ -407,7 +404,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
       <p data-i18n="trackP">Enter the ticket code from your job slip and your mobile number.</p>
     </div>
     <div class="split">
-      <div class="card panel reveal">
+      <div class="card panel reveal"><img class="panel-img" src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?q=80&w=1200&auto=format&fit=crop" alt="Checking laptop repair status on a smartphone" loading="lazy">
         <h3 data-i18n="trackCardH">Track your repair</h3>
         <p data-i18n="trackCardP">Live stage, estimate and balance — straight from the workshop.</p>
         <form id="trackForm">
@@ -418,7 +415,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
         <div class="msg" id="trackMsg"></div>
         <div id="trackResult"></div>
       </div>
-      <div class="card panel reveal" id="booking">
+      <div class="card panel reveal" id="booking"><img class="panel-img" src="https://images.unsplash.com/photo-1556740738-b6a63e27c4df?q=80&w=1200&auto=format&fit=crop" alt="Customer booking a laptop repair at the shop counter" loading="lazy">
         <h3 data-i18n="bookH">Book a repair</h3>
         <p data-i18n="bookP">Tell us the problem. We will call or WhatsApp you to confirm.</p>
         <form id="bookForm">
@@ -447,6 +444,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
       <span class="eyebrow" data-i18n="visitEyebrow">Visit the workshop</span>
       <h2 data-i18n="visitH">In the heart of Patna.</h2>
     </div>
+    <div class="img-banner reveal"><img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?q=80&w=1600&auto=format&fit=crop" alt="Customer handing over a laptop at a repair shop counter" loading="lazy"><div class="cap"><span data-i18n="visitCap">Walk in with your laptop</span><small data-i18n="visitCapSub">S.P. Verma Road, Patna — diagnosis and estimate at the counter</small></div></div>
     <div class="visit-grid reveal">
       <div class="card visit-info">
         <h3>I-Next Computer</h3>
@@ -524,7 +522,7 @@ ticketCode:'Ticket code',mobile:'Mobile number',trackBtn:'Track Repair',
 bookH:'Book a repair',bookP:'Tell us the problem. We will call or WhatsApp you to confirm.',
 yourName:'Your name',laptopModel:'Laptop brand & model',problem:'What is the problem?',bookBtn:'Request Repair Booking',
 visitEyebrow:'Visit the workshop',visitH:'In the heart of Patna.',address:'Address',phone:'Phone / WhatsApp',directions:'Get Directions',
-footLine:'Laptop repair, upgrades & sales — Patna',
+footLine:'Laptop repair, upgrades & sales — Patna',faultCap:'Real diagnosis, not guesswork',faultCapSub:'Board-level testing before any part is replaced',visitCap:'Walk in with your laptop',visitCapSub:'S.P. Verma Road, Patna — diagnosis and estimate at the counter',
 likelyFix:'Likely fix',indicativePrice:'Indicative price',typicalTime:'Typical time',bookThis:'Book this repair',
 indicativeNote:'Indicative only — exact price confirmed after diagnosis at the shop.',starting:'starting',
 trackNotFound:'Ticket not found. Please check the ticket code and mobile number.',enterValid:'Please enter a valid ticket code and 10-digit mobile number.',
@@ -551,7 +549,7 @@ ticketCode:'टिकट कोड',mobile:'मोबाइल नंबर',tra
 bookH:'रिपेयर बुक करें',bookP:'समस्या बताइए। हम कॉल या WhatsApp करके पक्का करेंगे।',
 yourName:'आपका नाम',laptopModel:'लैपटॉप ब्रांड और मॉडल',problem:'समस्या क्या है?',bookBtn:'रिपेयर बुकिंग भेजें',
 visitEyebrow:'वर्कशॉप पर आएँ',visitH:'पटना के बीचों-बीच।',address:'पता',phone:'फ़ोन / WhatsApp',directions:'रास्ता देखें',
-footLine:'लैपटॉप रिपेयर, अपग्रेड और बिक्री — पटना',
+footLine:'लैपटॉप रिपेयर, अपग्रेड और बिक्री — पटना',faultCap:'असली जाँच, अंदाज़ा नहीं',faultCapSub:'कोई पार्ट बदलने से पहले बोर्ड-लेवल टेस्टिंग',visitCap:'लैपटॉप लेकर सीधे आइए',visitCapSub:'S.P. Verma Road, Patna — काउंटर पर जाँच और अनुमान',
 likelyFix:'संभावित ठीक',indicativePrice:'अनुमानित कीमत',typicalTime:'आम समय',bookThis:'यह रिपेयर बुक करें',
 indicativeNote:'सिर्फ़ अनुमान है — पक्की कीमत दुकान पर जाँच के बाद तय होगी।',starting:'से शुरू',
 trackNotFound:'टिकट नहीं मिला। टिकट कोड और मोबाइल नंबर जाँचिए।',enterValid:'सही टिकट कोड और 10 अंकों का मोबाइल नंबर डालिए।',
@@ -607,8 +605,12 @@ function renderMarquee(){
   const seq=[...names,...names].map(n=>`<span>${esc(n)}</span>`).join('');
   $('#marqueeTrack').innerHTML=seq+seq;
 }
+const SVC_IMGS=["https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1555617981-dac3880eac6e?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1619489646924-b4fce76b1db5?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1591405351990-4726e331f141?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=900&auto=format&fit=crop"];
+const SVC_ALTS=["Laptop screens with colourful displays", "Laptop on a desk ready for battery service", "Laptop charging on a desk", "Motherboard processor socket close-up", "Hand holding a fast external SSD drive", "RAM memory module close-up", "Laptop keyboard close-up", "Cooling fans inside a computer"];
+const FAULT_IMGS={black:["https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=1200&auto=format&fit=crop","Laptop display panels"],battery:["https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=1200&auto=format&fit=crop","Laptop needing battery service"],heat:["https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=1200&auto=format&fit=crop","Cooling fans and heatsink inside a computer"],slow:["https://images.unsplash.com/photo-1591405351990-4726e331f141?q=80&w=1200&auto=format&fit=crop","RAM module for a speed upgrade"],keys:["https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=1200&auto=format&fit=crop","Backlit laptop keyboard close-up"],charge:["https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=1200&auto=format&fit=crop","Laptop plugged in for charging repair"],dead:["https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop","Dead motherboard under chip-level diagnosis"],hinge:["https://images.unsplash.com/photo-1589561084283-930aa7b1ce50?q=80&w=1200&auto=format&fit=crop","Laptop hinge and body side view"]};
 function renderServices(){
-  $('#svcGrid').innerHTML=S.services.map(s=>`<div class="card svc">
+  $('#svcGrid').innerHTML=S.services.map((s,i)=>`<div class="card svc">
+    <img class="card-img" src="${SVC_IMGS[i%SVC_IMGS.length]}" alt="${esc(SVC_ALTS[i%SVC_ALTS.length])}" loading="lazy">
     <div class="ic">${esc(s.icon||'🔧')}</div>
     <h3>${esc(LANG==='hi'?(s.nameHi||s.name):s.name)}</h3>
     <p>${esc(LANG==='hi'?(s.descHi||s.desc||''):s.desc||'')}</p>
@@ -619,7 +621,8 @@ function renderFaults(){
   $('#faultBtns').innerHTML=FAULTS.map(f=>`<button type="button" class="fault-btn ${f.id===activeFault?'active':''}" onclick="pickFault('${f.id}')">
     <span class="ic">${f.icon}</span><b>${esc(LANG==='hi'?f.hi:f.en)}</b></button>`).join('');
   const f=FAULTS.find(x=>x.id===activeFault)||FAULTS[0];
-  $('#faultPanel').innerHTML=`<h3>${f.icon} ${esc(LANG==='hi'?f.hi:f.en)}</h3>
+  const fimg=FAULT_IMGS[f.id]||FAULT_IMGS.dead;
+  $('#faultPanel').innerHTML=`<img class="fault-img" src="${fimg[0]}" alt="${esc(fimg[1])}" loading="lazy"><h3>${f.icon} ${esc(LANG==='hi'?f.hi:f.en)}</h3>
     <p><b style="color:#fff">${esc(t('likelyFix'))}:</b> ${esc(LANG==='hi'?f.fixHi:f.fixEn)}</p>
     <div class="fault-meta">
       <div><small>${esc(t('indicativePrice'))}</small><b>${esc(f.price)}</b></div>
