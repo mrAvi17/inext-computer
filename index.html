@@ -103,10 +103,11 @@ header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(7,11,24,.72);b
 /* fault finder */
 .fault-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 .fault-btns{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fault-btn{text-align:left;cursor:pointer;font:inherit;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;transition:border-color .15s,background .15s,transform .15s}
+.fault-btn{text-align:left;cursor:pointer;font:inherit;color:#fff;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;transition:border-color .15s,background .15s,transform .15s}
+.fault-btn img{width:100%;height:96px;object-fit:cover;display:block}
+.fault-btn .fb-label{display:block;padding:12px 14px 14px}
 .fault-btn:hover{transform:translateY(-2px)}
 .fault-btn.active{border-color:var(--neon);background:rgba(46,230,214,.1);box-shadow:0 0 0 3px rgba(46,230,214,.14)}
-.fault-btn .ic{font-size:1.35rem;display:block;margin-bottom:7px}
 .fault-btn b{font-weight:600;font-size:.98rem}
 .fault-panel{padding:26px}
 .fault-panel h3{font-size:1.45rem;margin-bottom:8px}
@@ -207,7 +208,7 @@ th{color:var(--faint);font-size:.74rem;letter-spacing:.1em;text-transform:upperc
 }
 @media(max-width:560px){
   section{padding:48px 0}.hero{padding-top:104px}
-  .svc-grid,.steps,.grid2,.fault-btns{grid-template-columns:1fr}
+  .svc-grid,.steps,.grid2{grid-template-columns:1fr}.fault-btns{grid-template-columns:1fr 1fr}.fault-btn img{height:76px}
   .nav-call{display:none}.logo small{display:none}
   .panel,.visit-info,.chip-band{padding:22px}
   .bill-row{grid-template-columns:1.6fr .55fr .8fr auto}
@@ -618,11 +619,11 @@ function renderServices(){
 }
 let activeFault=FAULTS[0].id;
 function renderFaults(){
-  $('#faultBtns').innerHTML=FAULTS.map(f=>`<button type="button" class="fault-btn ${f.id===activeFault?'active':''}" onclick="pickFault('${f.id}')">
-    <span class="ic">${f.icon}</span><b>${esc(LANG==='hi'?f.hi:f.en)}</b></button>`).join('');
+  $('#faultBtns').innerHTML=FAULTS.map(f=>{const im=FAULT_IMGS[f.id]||FAULT_IMGS.dead;return `<button type="button" class="fault-btn ${f.id===activeFault?'active':''}" onclick="pickFault('${f.id}')">
+    <img src="${im[0]}" alt="${esc(im[1])}" loading="lazy"><span class="fb-label"><b>${esc(LANG==='hi'?f.hi:f.en)}</b></span></button>`}).join('');
   const f=FAULTS.find(x=>x.id===activeFault)||FAULTS[0];
   const fimg=FAULT_IMGS[f.id]||FAULT_IMGS.dead;
-  $('#faultPanel').innerHTML=`<img class="fault-img" src="${fimg[0]}" alt="${esc(fimg[1])}" loading="lazy"><h3>${f.icon} ${esc(LANG==='hi'?f.hi:f.en)}</h3>
+  $('#faultPanel').innerHTML=`<img class="fault-img" src="${fimg[0]}" alt="${esc(fimg[1])}" loading="lazy"><h3>${esc(LANG==='hi'?f.hi:f.en)}</h3>
     <p><b style="color:#fff">${esc(t('likelyFix'))}:</b> ${esc(LANG==='hi'?f.fixHi:f.fixEn)}</p>
     <div class="fault-meta">
       <div><small>${esc(t('indicativePrice'))}</small><b>${esc(f.price)}</b></div>
