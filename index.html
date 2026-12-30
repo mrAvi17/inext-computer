@@ -33,6 +33,10 @@ img,svg{max-width:100%}
 .btn-neon{background:linear-gradient(92deg,var(--neon),var(--neon2));color:#000;box-shadow:0 10px 30px rgba(46,230,214,.32)}
 .btn-neon:hover{box-shadow:0 14px 38px rgba(46,230,214,.45)}
 .btn-grad{background:var(--grad);color:#fff;box-shadow:0 10px 30px rgba(65,105,225,.4)}
+.btn-book{background:linear-gradient(92deg,#FF8A00,#FFB347);color:#1A0E00;box-shadow:0 10px 30px rgba(255,138,0,.38)}
+.btn-book:hover{box-shadow:0 14px 38px rgba(255,138,0,.5)}
+.btn-wa{background:linear-gradient(92deg,#1DA851,#25D366);color:#fff;box-shadow:0 10px 30px rgba(37,211,102,.38)}
+.btn-wa:hover{box-shadow:0 14px 38px rgba(37,211,102,.5)}
 .btn-ghost{background:rgba(255,255,255,.07);color:#fff;border:1px solid var(--line)}
 .btn-ghost:hover{background:rgba(255,255,255,.13)}
 .btn-sm{padding:9px 16px;font-size:.86rem}
@@ -648,8 +652,8 @@ body.orb-open .orb-action.radial-hot .oa-label{background:#2EE6D6;color:#04252B;
       <h1><span data-i18n="heroH1a">Your laptop, fixed right.</span><br><span class="grad-text" data-i18n="heroH1b">Tracked live.</span></h1>
       <p class="lead" data-i18n="heroLead">Screen, battery, motherboard, SSD or a laptop that simply will not start — bring it to I-Next Computer. We diagnose first, quote clearly, repair at chip level, and you follow every stage on your phone.</p>
       <div class="hero-ctas">
-        <a class="btn btn-neon" href="#booking" data-i18n="bookRepair">Book a Repair</a>
-        <a class="btn btn-grad" href="https://wa.me/917909039179?text=Hello%20I-Next%20Computer%2C%20I%20need%20laptop%20repair." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-book" href="#booking" data-i18n="bookRepair">Book a Repair</a>
+        <a class="btn btn-wa" href="https://wa.me/917909039179?text=Hello%20I-Next%20Computer%2C%20I%20need%20laptop%20repair." target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn btn-ghost" href="tel:+917909039179" data-i18n="callShop">Call the Shop</a>
       </div>
       <div class="hero-points">
@@ -1084,12 +1088,12 @@ if(!REDUCED&&FINE){
     if(card){const r=card.getBoundingClientRect();
       const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
       card.style.transform='perspective(900px) rotateX('+(-y*4).toFixed(2)+'deg) rotateY('+(x*4).toFixed(2)+'deg) translateY(-4px)';}
-    const cta=e.target.closest('.hero-ctas .btn-neon');
+    const cta=e.target.closest('.hero-ctas .btn-book');
     if(cta){const r=cta.getBoundingClientRect();
       cta.style.transform='translate('+((e.clientX-r.left-r.width/2)*.14).toFixed(1)+'px,'+((e.clientY-r.top-r.height/2)*.22).toFixed(1)+'px)';}
   },{passive:true});
   document.addEventListener('mouseout',e=>{
-    const cta=e.target.closest&&e.target.closest('.hero-ctas .btn-neon');
+    const cta=e.target.closest&&e.target.closest('.hero-ctas .btn-book');
     if(cta&&!cta.contains(e.relatedTarget))cta.style.transform='';
   });
 }
