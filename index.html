@@ -468,24 +468,24 @@ footer{background:linear-gradient(180deg,#3A2340,#2A1B0E 42%,#1A1008)}
 #publicView .fault-btn.active::after{z-index:3}
 @media(max-width:760px){#publicView .fault-btn{height:138px}#publicView .fault-btn .fb-label b{font-size:.92rem}}
 @media(prefers-reduced-motion:reduce){#publicView .fault-btn img{animation:none}}
-/* fault + service cards: full image, slight blur, big bold centred text */
-#publicView .fault-btn img{filter:blur(.8px) brightness(.92)}
+/* fault + service cards: full clear image, big bold centred text, shadow only (no blur box) */
+#publicView .fault-btn img{filter:none}
 #publicView .fault-btn::before{background:none}
 #publicView .fault-btn .fb-label{inset:0;display:grid;place-items:center;padding:16px;text-align:center}
-#publicView .fault-btn .fb-label b{font-size:1.32rem;font-weight:800;line-height:1.22;letter-spacing:.01em;color:#fff;padding:10px 18px;border-radius:16px;background:radial-gradient(120% 140% at 50% 50%,rgba(10,15,30,.42),rgba(10,15,30,.30));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.28);text-shadow:0 2px 10px rgba(0,0,0,.75);transition:background .3s ease}
-#publicView .fault-btn:hover img{filter:blur(0) brightness(.97) saturate(1.05)}
-#publicView .fault-btn:hover .fb-label b{background:radial-gradient(120% 140% at 50% 50%,rgba(10,15,30,.32),rgba(10,15,30,.22))}
+#publicView .fault-btn .fb-label b{position:relative;z-index:0;font-size:1.32rem;font-weight:800;line-height:1.22;letter-spacing:.01em;color:#fff;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;text-shadow:0 2px 18px rgba(0,0,0,.78),0 1px 4px rgba(0,0,0,.92),0 0 42px rgba(0,0,0,.55)}
+#publicView .fault-btn .fb-label b::before{content:"";position:absolute;inset:-22px -34px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.48) 0%,rgba(0,0,0,.28) 45%,transparent 72%);filter:blur(14px);pointer-events:none}
+#publicView .fault-btn:hover img{filter:saturate(1.06)}
 #publicView .svc{position:relative;height:264px;padding:24px 20px;overflow:hidden;background:#1A1008;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border-color:rgba(194,112,36,.35)}
-#publicView .svc .card-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:0;object-fit:cover;filter:blur(.8px) brightness(.92);transform:scale(1.08);transition:transform .55s ease,filter .55s ease}
+#publicView .svc .card-img{position:absolute;inset:0;width:100%;height:100%;max-width:none;margin:0;border-radius:0;object-fit:cover;filter:none;transform:scale(1.08);transition:transform .55s ease,filter .55s ease}
 #publicView .svc::before{content:"";position:absolute;inset:0;z-index:1;background:none;pointer-events:none}
-#publicView .svc .svc-text{position:relative;z-index:2;max-width:94%;padding:16px 18px;border-radius:18px;background:radial-gradient(120% 140% at 50% 50%,rgba(10,15,30,.42),rgba(10,15,30,.30));border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 30px rgba(0,0,0,.28);transition:background .3s ease}
-#publicView .svc:hover .svc-text{background:radial-gradient(120% 140% at 50% 50%,rgba(10,15,30,.32),rgba(10,15,30,.22))}
+#publicView .svc .svc-text{position:relative;z-index:2;max-width:94%;padding:6px 10px;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+#publicView .svc .svc-text::before{content:"";position:absolute;inset:-26px -38px;z-index:-1;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.50) 0%,rgba(0,0,0,.30) 48%,transparent 74%);filter:blur(16px);pointer-events:none}
 #publicView .svc h3,#publicView .svc p,#publicView .svc .price{position:relative;z-index:2}
-#publicView .svc h3{color:#fff;font-size:1.3rem;font-weight:800;line-height:1.22;margin-bottom:8px;text-shadow:0 2px 14px rgba(0,0,0,.85)}
-#publicView .svc p{color:rgba(255,255,255,.93);font-size:.92rem;font-weight:500;min-height:0;text-shadow:0 1px 10px rgba(0,0,0,.85)}
-#publicView .svc .price{margin-top:14px;color:#FFC46B;font-size:1.18rem;font-weight:800;text-shadow:0 2px 12px rgba(0,0,0,.85)}
+#publicView .svc h3{color:#fff;font-size:1.3rem;font-weight:800;line-height:1.22;margin-bottom:8px;text-shadow:0 2px 18px rgba(0,0,0,.78),0 1px 4px rgba(0,0,0,.92),0 0 42px rgba(0,0,0,.55)}
+#publicView .svc p{color:rgba(255,255,255,.93);font-size:.92rem;font-weight:500;min-height:0;text-shadow:0 2px 16px rgba(0,0,0,.80),0 1px 4px rgba(0,0,0,.92),0 0 36px rgba(0,0,0,.55)}
+#publicView .svc .price{margin-top:14px;color:#FFC46B;font-size:1.18rem;font-weight:800;text-shadow:0 2px 18px rgba(0,0,0,.82),0 1px 4px rgba(0,0,0,.94),0 0 40px rgba(0,0,0,.60)}
 #publicView .svc .price small{color:rgba(255,255,255,.85);font-weight:600;font-size:.78rem}
-#publicView .svc:hover .card-img{filter:blur(0) brightness(.97) saturate(1.05);transform:scale(1.14)}
+#publicView .svc:hover .card-img{filter:saturate(1.06);transform:scale(1.14)}
 @media(max-width:760px){#publicView .fault-btn .fb-label b{font-size:1.08rem}#publicView .svc{height:224px;padding:18px 14px}#publicView .svc h3{font-size:1.08rem}#publicView .svc p{font-size:.82rem}#publicView .svc .price{font-size:1.02rem;margin-top:10px}}
 @media(max-width:560px){#publicView .svc-grid{grid-template-columns:1fr 1fr;gap:12px}#publicView .svc{height:212px}}
 @media(prefers-reduced-motion:reduce){#publicView .svc .card-img{transition:none}}
@@ -531,9 +531,9 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
 footer{padding-top:96px;background:linear-gradient(180deg,#E9DFFF 0%,#C9A8C4 16%,#7A4A63 34%,#3A2340 52%,#2A1B0E 74%,#1A1008 100%);border-top:0}
 
 /* ===== service overlay headings: white bold sans over dark image (beats light-section dark h3 rule) ===== */
-#publicView section[class*="lift"] .svc h3{color:#fff!important;font-family:'Manrope',system-ui,sans-serif!important;font-weight:800;font-size:1.3rem;line-height:1.22;letter-spacing:.01em;text-shadow:0 2px 6px rgba(0,0,0,.9),0 4px 22px rgba(0,0,0,.85)}
-#publicView section[class*="lift"] .svc p{color:rgba(255,255,255,.95)!important;font-family:'Manrope',system-ui,sans-serif;text-shadow:0 1px 5px rgba(0,0,0,.9),0 3px 16px rgba(0,0,0,.8)}
-#publicView section[class*="lift"] .svc .price{color:#FFC46B!important}
+#publicView section[class*="lift"] .svc h3{color:#fff!important;font-family:'Manrope',system-ui,sans-serif!important;font-weight:800;font-size:1.3rem;line-height:1.22;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.78),0 1px 4px rgba(0,0,0,.92),0 0 42px rgba(0,0,0,.55)}
+#publicView section[class*="lift"] .svc p{color:rgba(255,255,255,.95)!important;font-family:'Manrope',system-ui,sans-serif;text-shadow:0 2px 16px rgba(0,0,0,.80),0 1px 4px rgba(0,0,0,.92),0 0 36px rgba(0,0,0,.55)}
+#publicView section[class*="lift"] .svc .price{color:#FFC46B!important;text-shadow:0 2px 18px rgba(0,0,0,.82),0 1px 4px rgba(0,0,0,.94),0 0 40px rgba(0,0,0,.60)}
 @media(max-width:760px){#publicView section[class*="lift"] .svc h3{font-size:1.1rem}}
 /* ===== orb long-press radial drag-to-select ===== */
 .contact-orb{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
