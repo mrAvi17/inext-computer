@@ -462,7 +462,7 @@ footer{background:linear-gradient(180deg,#3A2340,#2A1B0E 42%,#1A1008)}
 #publicView .fault-btn:nth-child(2n) img{animation-duration:11s;animation-direction:alternate-reverse}
 #publicView .fault-btn:nth-child(3n) img{animation-duration:13s}
 #publicView .fault-btn:nth-child(4n) img{animation-delay:-4s}
-@keyframes faultKen{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.22) translate(-2.5%,-3%)}}
+@keyframes faultKen{from{transform:scale(1.08) translate(1.5%,1%)}to{transform:scale(1.3) translate(-3%,-3.5%)}}
 #publicView .fault-btn::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,6,2,.82) 0%,rgba(10,6,2,.42) 42%,transparent 72%);pointer-events:none}
 #publicView .fault-btn .fb-label{position:absolute;left:0;right:0;bottom:0;z-index:2;display:block;padding:34px 14px 13px;text-align:left}
 #publicView .fault-btn .fb-label b{color:#fff;font-weight:800;font-size:1.02rem;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.8)}
@@ -498,8 +498,8 @@ footer{background:linear-gradient(180deg,#3A2340,#2A1B0E 42%,#1A1008)}
 #publicView .svc:nth-child(3n) .card-img{animation-duration:10s;animation-delay:-3s}
 #publicView .svc:nth-child(4n) .card-img{animation-direction:alternate-reverse;animation-delay:-7s}
 #publicView .svc:nth-child(5n) .card-img{animation-delay:-9s}
-@keyframes svcKen{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.12) translate(-2%,-2.5%)}}
-@keyframes svcKenB{from{transform:scale(1.03) translate(1.5%,1%)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
+@keyframes svcKen{from{transform:scale(1.04) translate(1%,.5%)}to{transform:scale(1.2) translate(-2.5%,-3%)}}
+@keyframes svcKenB{from{transform:scale(1.05) translate(2%,1.5%)}to{transform:scale(1.2) translate(-2%,-2.5%)}}
 #publicView .svc:hover .card-img,#publicView .svc:active .card-img{scale:1.06;filter:saturate(1.12)}
 #publicView .fault-btn img{transition:scale .5s ease,filter .5s ease}
 #publicView .fault-btn:hover img,#publicView .fault-btn:active img{scale:1.05;filter:saturate(1.1)}
@@ -603,6 +603,89 @@ body.orb-open .orb-action.radial-hot .oa-label{background:#2EE6D6;color:#04252B;
   .oa4{--x:-84px;--y:97px}
 }
 @media(prefers-reduced-motion:reduce){.orb-wrap,.orb-arc,.orb-action{transition-duration:.01s}}
+
+/* ===== lively per-card FX (GIF-like, CSS only, no video) ===== */
+#publicView .fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden;border-radius:inherit}
+#publicView .fx i{position:absolute;display:block}
+#publicView .fault-btn .fb-label,#publicView .svc .svc-text{z-index:2}
+/* black screen: glitch bars + scanline */
+[data-fx=black] .fx i{left:-4%;width:108%;height:5px;background:rgba(46,230,214,.75);mix-blend-mode:screen;animation:fxGlitch 1.15s steps(2,end) infinite}
+[data-fx=black] .fx i:nth-child(1){top:18%}[data-fx=black] .fx i:nth-child(2){top:44%;height:9px;background:rgba(255,80,120,.6);animation-delay:-.4s}
+[data-fx=black] .fx i:nth-child(3){top:71%;animation-delay:-.8s}[data-fx=black] .fx i:nth-child(4){top:88%;height:3px;background:#fff;animation-delay:-.2s}
+@keyframes fxGlitch{0%,100%{transform:translateX(0);opacity:0}12%{transform:translateX(-14px);opacity:.95}24%{transform:translateX(10px);opacity:.4}38%{transform:translateX(0);opacity:0}62%{transform:translateX(18px);opacity:.8}76%{transform:translateX(-8px);opacity:.25}}
+/* battery: outline + draining/charging fill */
+[data-fx=battery] .fx::before,[data-fx=sbattery] .fx::before{content:"";position:absolute;left:14px;bottom:14px;width:64px;height:26px;border:3px solid rgba(255,255,255,.9);border-radius:7px;box-shadow:0 2px 10px rgba(0,0,0,.6)}
+[data-fx=battery] .fx::after,[data-fx=sbattery] .fx::after{content:"";position:absolute;left:81px;bottom:21px;width:6px;height:12px;background:rgba(255,255,255,.9);border-radius:2px}
+[data-fx=battery] .fx i:first-child,[data-fx=sbattery] .fx i:first-child{left:18px;bottom:18px;width:56px;height:18px;border-radius:4px;transform-origin:left}
+[data-fx=battery] .fx i:first-child{background:linear-gradient(90deg,#FF5252,#FFC46B);animation:fxDrain 2.6s ease-in-out infinite}
+[data-fx=sbattery] .fx i:first-child{background:linear-gradient(90deg,#2EE6A8,#B6FF6B);animation:fxCharge 2.6s ease-in-out infinite}
+@keyframes fxDrain{0%{transform:scaleX(1)}70%{transform:scaleX(.14)}88%,100%{transform:scaleX(.14);opacity:.35}}
+@keyframes fxCharge{0%{transform:scaleX(.12)}75%,100%{transform:scaleX(1)}}
+/* heating: spinning fan + rising heat waves */
+[data-fx=heat] .fx i:first-child,[data-fx=sheat] .fx i:first-child{top:12px;right:14px;width:56px;height:56px;border-radius:50%;border:3px solid rgba(255,255,255,.85);background:conic-gradient(from 0deg,rgba(255,255,255,.95) 0 14%,transparent 14% 25%,rgba(255,255,255,.95) 25% 39%,transparent 39% 50%,rgba(255,255,255,.95) 50% 64%,transparent 64% 75%,rgba(255,255,255,.95) 75% 89%,transparent 89%);animation:fxSpin .55s linear infinite;box-shadow:0 2px 12px rgba(0,0,0,.55)}
+@keyframes fxSpin{to{transform:rotate(360deg)}}
+[data-fx=heat] .fx i:nth-child(n+2),[data-fx=sheat] .fx i:nth-child(n+2){bottom:8px;width:16px;height:44px;border:3px solid transparent;border-left-color:rgba(255,150,60,.95);border-radius:50%;animation:fxHeat 1.5s ease-out infinite}
+[data-fx=heat] .fx i:nth-child(2),[data-fx=sheat] .fx i:nth-child(2){left:16px}
+[data-fx=heat] .fx i:nth-child(3),[data-fx=sheat] .fx i:nth-child(3){left:40px;animation-delay:-.5s}
+[data-fx=heat] .fx i:nth-child(4),[data-fx=sheat] .fx i:nth-child(4){left:64px;animation-delay:-1s}
+@keyframes fxHeat{0%{transform:translateY(14px) skewX(-8deg);opacity:0}35%{opacity:1}100%{transform:translateY(-30px) skewX(10deg);opacity:0}}
+/* slow: spinner + bouncing dots */
+[data-fx=slow] .fx i:first-child{top:14px;right:16px;width:42px;height:42px;border-radius:50%;border:6px solid rgba(255,255,255,.35);border-top-color:#FFC46B;animation:fxSpin 1.1s linear infinite}
+[data-fx=slow] .fx i:nth-child(n+2){bottom:18px;width:13px;height:13px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.6);animation:fxBounce 1.05s ease-in-out infinite}
+[data-fx=slow] .fx i:nth-child(2){left:16px}[data-fx=slow] .fx i:nth-child(3){left:40px;animation-delay:.16s;background:#FFC46B}
+[data-fx=slow] .fx i:nth-child(4){left:64px;animation-delay:.32s}
+@keyframes fxBounce{0%,100%{transform:translateY(0);opacity:.55}45%{transform:translateY(-15px);opacity:1}}
+/* keyboard: keys lighting wave */
+[data-fx=keys] .fx i,[data-fx=skeys] .fx i{bottom:16px;width:34px;height:24px;border-radius:6px;border:2px solid rgba(255,255,255,.85);background:rgba(20,24,48,.55);animation:fxKey 1.35s ease-in-out infinite}
+[data-fx=keys] .fx i:nth-child(1),[data-fx=skeys] .fx i:nth-child(1){left:14px}
+[data-fx=keys] .fx i:nth-child(2),[data-fx=skeys] .fx i:nth-child(2){left:56px;animation-delay:.14s}
+[data-fx=keys] .fx i:nth-child(3),[data-fx=skeys] .fx i:nth-child(3){left:98px;animation-delay:.28s}
+[data-fx=keys] .fx i:nth-child(4),[data-fx=skeys] .fx i:nth-child(4){left:140px;animation-delay:.42s}
+@keyframes fxKey{0%,100%{transform:translateY(0);background:rgba(20,24,48,.55);box-shadow:none}38%{transform:translateY(-7px);background:rgba(46,230,214,.9);box-shadow:0 0 18px rgba(46,230,214,.9)}}
+/* charging: bolt blink + sparks */
+[data-fx=charge] .fx i:first-child,[data-fx=scharge] .fx i:first-child{top:12px;right:20px;width:34px;height:56px;background:#FFD93B;clip-path:polygon(58% 0,12% 56%,42% 56%,30% 100%,88% 40%,54% 40%);filter:drop-shadow(0 0 10px rgba(255,200,40,.95));animation:fxBolt 1.05s ease-in-out infinite}
+@keyframes fxBolt{0%,100%{transform:scale(1) rotate(-4deg);opacity:1}45%{transform:scale(1.22) rotate(5deg);opacity:.55}62%{opacity:1}}
+[data-fx=charge] .fx i:nth-child(n+2),[data-fx=scharge] .fx i:nth-child(n+2){top:26px;right:12px;width:30px;height:4px;border-radius:3px;background:#FFE97A;transform-origin:left;animation:fxSpark .9s ease-out infinite}
+[data-fx=charge] .fx i:nth-child(3),[data-fx=scharge] .fx i:nth-child(3){animation-delay:-.3s;rotate:55deg}
+[data-fx=charge] .fx i:nth-child(4),[data-fx=scharge] .fx i:nth-child(4){animation-delay:-.6s;rotate:125deg}
+@keyframes fxSpark{0%{transform:scaleX(.2);opacity:1}100%{transform:scaleX(1.25) translateX(10px);opacity:0}}
+/* dead: power pulse rings */
+[data-fx=dead] .fx i:first-child{top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:6px solid rgba(255,90,90,.95);border-top-color:transparent;box-shadow:0 0 16px rgba(255,70,70,.7)}
+[data-fx=dead] .fx i:nth-child(2){top:12px;right:35px;width:7px;height:28px;border-radius:4px;background:#FF6B6B;box-shadow:0 0 12px rgba(255,70,70,.9)}
+[data-fx=dead] .fx i:nth-child(n+3){top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:3px solid rgba(255,110,110,.85);animation:fxPulse 1.7s ease-out infinite}
+[data-fx=dead] .fx i:nth-child(4){animation-delay:-.85s}
+@keyframes fxPulse{0%{transform:scale(1);opacity:.95}100%{transform:scale(2.15);opacity:0}}
+/* hinge: crack drawing + wobble line */
+[data-fx=hinge] .fx i:first-child{top:8px;right:6px;width:120px;height:86px;background:rgba(255,255,255,.95);clip-path:polygon(88% 0,80% 26%,94% 38%,72% 56%,84% 72%,58% 100%,64% 70%,48% 58%,68% 40%,54% 30%,76% 14%,70% 0);filter:drop-shadow(0 0 7px rgba(0,0,0,.8));transform-origin:top right;animation:fxCrack 2.4s ease-in-out infinite}
+@keyframes fxCrack{0%,100%{transform:scale(.92) rotate(0);opacity:.75}45%{transform:scale(1.06) rotate(-2.5deg);opacity:1}}
+[data-fx=hinge] .fx i:nth-child(n+2){bottom:20px;left:14px;width:64px;height:5px;border-radius:3px;background:rgba(255,255,255,.9);transform-origin:left;animation:fxWob 1.5s ease-in-out infinite}
+[data-fx=hinge] .fx i:nth-child(3){bottom:36px;animation-delay:-.4s}[data-fx=hinge] .fx i:nth-child(4){bottom:52px;animation-delay:-.8s}
+@keyframes fxWob{0%,100%{transform:rotate(0)}30%{transform:rotate(-7deg)}62%{transform:rotate(5deg)}}
+/* screen service: shine sweep + sparkles */
+[data-fx=screen] .fx i:first-child{top:-12%;left:-45%;width:38%;height:130%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-16deg);animation:fxShine 2.7s ease-in-out infinite}
+@keyframes fxShine{0%{transform:translateX(0) skewX(-16deg)}58%,100%{transform:translateX(430%) skewX(-16deg)}}
+[data-fx=screen] .fx i:nth-child(n+2){width:9px;height:9px;background:#FFF3B0;clip-path:polygon(50% 0,63% 37%,100% 50%,63% 63%,50% 100%,37% 63%,0 50%,37% 37%);animation:fxTwinkle 1.5s ease-in-out infinite}
+[data-fx=screen] .fx i:nth-child(2){top:18px;right:22px}[data-fx=screen] .fx i:nth-child(3){top:56px;right:58px;animation-delay:-.5s}
+[data-fx=screen] .fx i:nth-child(4){bottom:22px;left:26px;animation-delay:-1s}
+@keyframes fxTwinkle{0%,100%{transform:scale(.45) rotate(0);opacity:.35}50%{transform:scale(1.5) rotate(45deg);opacity:1}}
+/* chip: circuit trace + travelling pulse */
+[data-fx=chip] .fx i:first-child{left:12px;bottom:26px;width:150px;height:4px;background:repeating-linear-gradient(90deg,#2EE6D6 0 12px,transparent 12px 22px);animation:fxTrace .8s linear infinite}
+[data-fx=chip] .fx i:nth-child(2){left:158px;bottom:26px;width:4px;height:64px;background:repeating-linear-gradient(180deg,#2EE6D6 0 12px,transparent 12px 22px);animation:fxTraceV .8s linear infinite}
+@keyframes fxTrace{to{background-position:22px 0}}@keyframes fxTraceV{to{background-position:0 -22px}}
+[data-fx=chip] .fx i:nth-child(3){left:10px;bottom:21px;width:14px;height:14px;border-radius:50%;background:#B6FF6B;box-shadow:0 0 16px #B6FF6B;animation:fxPulseDot 1.9s ease-in-out infinite}
+@keyframes fxPulseDot{0%{transform:translate(0,0)}55%{transform:translate(148px,0)}100%{transform:translate(148px,-62px)}}
+[data-fx=chip] .fx i:nth-child(4){top:16px;right:18px;width:34px;height:34px;border:3px solid rgba(46,230,214,.9);border-radius:7px;box-shadow:inset 0 0 0 7px rgba(46,230,214,.25);animation:fxCrack 2.2s ease-in-out infinite}
+/* SSD: speed lines */
+[data-fx=ssd] .fx i{left:-70px;height:6px;border-radius:4px;background:linear-gradient(90deg,transparent,#7DF9FF,#fff);animation:fxSpeed 1.05s linear infinite}
+[data-fx=ssd] .fx i:nth-child(1){top:20px;width:110px}[data-fx=ssd] .fx i:nth-child(2){top:44px;width:76px;animation-delay:-.35s}
+[data-fx=ssd] .fx i:nth-child(3){bottom:44px;width:96px;animation-delay:-.65s}[data-fx=ssd] .fx i:nth-child(4){bottom:20px;width:64px;animation-delay:-.15s}
+@keyframes fxSpeed{0%{transform:translateX(0);opacity:0}18%{opacity:1}100%{transform:translateX(520px);opacity:0}}
+/* RAM: memory bars filling */
+[data-fx=ram] .fx i{bottom:16px;width:24px;border-radius:5px 5px 0 0;background:linear-gradient(180deg,#C4B5FD,#7C4DFF);box-shadow:0 0 14px rgba(140,90,255,.75);transform-origin:bottom;animation:fxRam 1.8s ease-in-out infinite}
+[data-fx=ram] .fx i:nth-child(1){left:16px;height:34px}[data-fx=ram] .fx i:nth-child(2){left:48px;height:54px;animation-delay:.16s}
+[data-fx=ram] .fx i:nth-child(3){left:80px;height:74px;animation-delay:.32s}[data-fx=ram] .fx i:nth-child(4){left:112px;height:94px;animation-delay:.48s}
+@keyframes fxRam{0%,100%{transform:scaleY(.28);opacity:.65}48%{transform:scaleY(1);opacity:1}}
+@media(prefers-reduced-motion:reduce){#publicView .fx i,#publicView .fx::before,#publicView .fx::after{animation:none!important}}
 </style>
 </head>
 <body>
@@ -972,19 +1055,21 @@ function renderMarquee(){
   $('#marqueeTrack').innerHTML=seq+seq;
 }
 const SVC_IMGS=["https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1555617981-dac3880eac6e?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1619489646924-b4fce76b1db5?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=900&auto=format&fit=crop", "https://www.storagereview.com/wp-content/uploads/2025/11/StorageReview-Dell-Pro-Max-16-AMD-08.jpg", "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=900&auto=format&fit=crop"];
+const SVC_FX=['screen','sbattery','scharge','chip','ssd','ram','skeys','sheat'];
+const FX='<span class="fx" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
 const SVC_ALTS=["Laptop screens with colourful displays", "Laptop on a desk ready for battery service", "Laptop charging on a desk", "Motherboard processor socket close-up", "Hand holding a fast external SSD drive", "Processor and memory slots for a RAM upgrade", "Laptop keyboard and touchpad top-down view", "Cooling fans inside a computer"];
 const FAULT_IMGS={black:["https://www.slashgear.com/img/gallery/windows-showing-a-black-screen-heres-how-to-fix-it/l-intro-1742898192.jpg","Laptop with a completely black, switched-off screen"],battery:["https://www.bringingyourtechtolife.com/wp-content/uploads/byt2l/svc-laptop-repair/svc-laptop-repair-battery-replacement.webp","Technician replacing a laptop battery"],heat:["https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=1200&auto=format&fit=crop","Cooling fans and heatsink inside a computer"],slow:["https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=1200&auto=format&fit=crop","Processor and memory slots for a speed upgrade"],keys:["https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=1200&auto=format&fit=crop","Backlit laptop keyboard close-up"],charge:["https://spacehop.com/wp-content/uploads/2020/05/Depositphotos_359202468_s-2019.jpg","Laptop charger brick and plug connected to the laptop"],dead:["https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop","Dead motherboard under chip-level diagnosis"],hinge:["https://www.pcmarkservice.ro/media/images/196e911e-4d02-4175-8e0c-161b56aa762d/reparatii-balamale-laptop-1.webp","Broken laptop hinge mechanism close-up"]};
 function renderServices(){
-  $('#svcGrid').innerHTML=S.services.map((s,i)=>`<div class="card svc">
-    <img class="card-img" src="${SVC_IMGS[i%SVC_IMGS.length]}" alt="${esc(SVC_ALTS[i%SVC_ALTS.length])}" loading="lazy">
+  $('#svcGrid').innerHTML=S.services.map((s,i)=>`<div class="card svc" data-fx="${SVC_FX[i%SVC_FX.length]}">
+    <img class="card-img" src="${SVC_IMGS[i%SVC_IMGS.length]}" alt="${esc(SVC_ALTS[i%SVC_ALTS.length])}" loading="lazy">${FX}
     <div class="svc-text"><h3>${esc(LANG==='hi'?(s.nameHi||s.name):s.name)}</h3>
     <p>${esc(LANG==='hi'?(s.descHi||s.desc||''):s.desc||'')}</p>
     <div class="price">${money(s.price)} <small>${esc(t('starting'))}</small></div></div></div>`).join('');
 }
 let activeFault=FAULTS[0].id;
 function renderFaults(){
-  $('#faultBtns').innerHTML=FAULTS.map(f=>{const im=FAULT_IMGS[f.id]||FAULT_IMGS.dead;return `<button type="button" class="fault-btn ${f.id===activeFault?'active':''}" onclick="pickFault('${f.id}')">
-    <img src="${im[0]}" alt="${esc(im[1])}" loading="lazy"><span class="fb-label"><b>${esc(LANG==='hi'?f.hi:f.en)}</b></span></button>`}).join('');
+  $('#faultBtns').innerHTML=FAULTS.map(f=>{const im=FAULT_IMGS[f.id]||FAULT_IMGS.dead;return `<button type="button" class="fault-btn ${f.id===activeFault?'active':''}" data-fx="${f.id}" onclick="pickFault('${f.id}')">
+    <img src="${im[0]}" alt="${esc(im[1])}" loading="lazy">${FX}<span class="fb-label"><b>${esc(LANG==='hi'?f.hi:f.en)}</b></span></button>`}).join('');
   const f=FAULTS.find(x=>x.id===activeFault)||FAULTS[0];
   const fimg=FAULT_IMGS[f.id]||FAULT_IMGS.dead;
   $('#faultPanel').innerHTML=`<img class="fault-img" src="${fimg[0]}" alt="${esc(fimg[1])}" loading="lazy"><h3>${esc(LANG==='hi'?f.hi:f.en)}</h3>
