@@ -479,6 +479,38 @@ body.orb-open .oa4{transform:translate(-140px,-272px) scale(1) rotate(0)}
 body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transition-delay:.3s}
 .oa5 .oa-ic{background:linear-gradient(45deg,#FEDA75,#FA7E1E 32%,#D62976 58%,#962FBF 82%,#4F5BD5);color:#fff}
 @media(max-width:760px){body.orb-open .oa4{transform:translate(-112px,-272px) scale(1) rotate(0)}body.orb-open .oa5{transform:translate(-162px,-326px) scale(1) rotate(0)}}
+
+/* ===== strong visible background artifacts (Hire Novas/GrowMark style) ===== */
+#publicView section[class*="lift"] .artifacts{z-index:0}
+#publicView section[class*="lift"] .ring{border:2px dashed rgba(65,105,225,.42)}
+#publicView section[class*="lift"] .ring::before{content:"";position:absolute;inset:34px;border:2px solid rgba(224,123,18,.34);border-radius:50%}
+#publicView section[class*="lift"] .ring::after{content:"";position:absolute;inset:78px;border:2px dotted rgba(122,63,168,.4);border-radius:50%}
+#publicView section[class*="lift"] .ghost{color:rgba(180,95,6,.17);font-weight:700}
+#publicView section[class*="lift"] .ghost.lav{color:rgba(106,63,168,.16)}
+#publicView section[class*="lift"] .circuit,#publicView section[class*="lift"] .wave{opacity:.9}
+#publicView section[class*="lift"] .circuit path,#publicView section[class*="lift"] .wave path{stroke-width:2.6}
+#publicView section[class*="lift"] .circuit.royal path{stroke:#4169E1!important}
+#publicView section[class*="lift"] .circuit.lav path{stroke:#7A4FB5!important}
+#publicView section[class*="lift"] .wave.royal path{stroke:#4169E1!important}
+#publicView section[class*="lift"] .wave.lav path{stroke:#7A4FB5!important}
+#publicView section[class*="lift"] .chip-shape{width:104px;height:104px;border:2px solid rgba(65,105,225,.5);background:rgba(255,255,255,.4);box-shadow:inset 0 0 0 10px rgba(224,123,18,.08)}
+#publicView section[class*="lift"] .chip-shape::before{inset:20px;border:2px solid rgba(224,123,18,.45)}
+#publicView section[class*="lift"] .chip-shape::after{inset:40px;border:2px solid rgba(122,79,181,.5);background:rgba(243,233,255,.55)}
+#publicView section[class*="lift"] .orb{opacity:.4}
+.cross{position:absolute;width:26px;height:26px;opacity:.75;animation:floaty 7s ease-in-out infinite}
+.cross::before,.cross::after{content:"";position:absolute;background:currentColor;border-radius:3px}
+.cross::before{left:50%;top:0;width:4px;height:100%;transform:translateX(-50%)}
+.cross::after{top:50%;left:0;height:4px;width:100%;transform:translateY(-50%)}
+.cross.saf{color:rgba(204,102,10,.65)}.cross.roy{color:rgba(65,105,225,.6)}.cross.lav{color:rgba(122,79,181,.6)}
+.dots{position:absolute;background-image:radial-gradient(circle,rgba(204,102,10,.55) 2.6px,transparent 3.2px);background-size:24px 24px;opacity:.8;animation:drift 13s ease-in-out infinite alternate}
+.dots.roy{background-image:radial-gradient(circle,rgba(65,105,225,.5) 2.6px,transparent 3.2px)}
+.dots.lav{background-image:radial-gradient(circle,rgba(122,79,181,.5) 2.6px,transparent 3.2px)}
+.arc{position:absolute;border-radius:50%;border:3px solid transparent;border-top-color:rgba(224,123,18,.55);border-right-color:rgba(65,105,225,.45);animation:spinSlow 38s linear infinite}
+.bar{position:absolute;height:14px;border-radius:999px;border:2px solid rgba(122,79,181,.45);background:linear-gradient(90deg,rgba(224,123,18,.22),rgba(179,157,219,.28));animation:floaty 9s ease-in-out infinite}
+.chip-band .artifacts{z-index:1}
+@media(prefers-reduced-motion:reduce){#publicView section[class*="lift"] .artifacts *{animation:none!important}}
+/* footer gradual blend from light Visit section */
+footer{padding-top:96px;background:linear-gradient(180deg,#E9DFFF 0%,#C9A8C4 16%,#7A4A63 34%,#3A2340 52%,#2A1B0E 74%,#1A1008 100%);border-top:0}
 </style>
 </head>
 <body>
@@ -549,7 +581,7 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
   <div class="artifacts">
     <div class="orb" style="width:340px;height:340px;background:#4169E1;top:-120px;left:-90px"></div>
     <div class="ring" style="width:420px;height:420px;right:-160px;top:40px"></div>
-    <div class="ghost" style="left:1%;bottom:-40px">?</div>
+    <div class="ghost" style="left:1%;bottom:-40px">?</div><div class="dots" style="width:216px;height:144px;left:2%;top:26px"></div><div class="cross saf" style="right:6%;top:64px"></div><div class="cross roy" style="left:44%;top:30px;width:20px;height:20px"></div><div class="arc" style="width:240px;height:240px;left:-110px;bottom:-90px"></div><div class="chip-shape" style="right:3%;top:44%"></div><svg class="circuit royal" style="right:2%;top:18px" width="340" height="170" viewBox="0 0 340 170"><g fill="none"><path d="M340 30H230l-34 42H96l-30 38H0"/><path d="M340 96H268l-28 34H150"/><circle cx="230" cy="30" r="6" fill="#E07B12"/><circle cx="96" cy="72" r="6" fill="#4169E1"/><circle cx="268" cy="96" r="6" fill="#7A4FB5"/></g></svg>
     <svg class="circuit" style="right:4%;bottom:8%" width="260" height="140" viewBox="0 0 260 140"><g stroke="#2EE6D6" fill="none"><path d="M0 110h80l30-40h70l24-30h56"/><path d="M0 40h60l26 26h84"/><circle cx="80" cy="110" r="4" fill="#2EE6D6"/><circle cx="204" cy="40" r="4" fill="#B39DDB"/></g></svg>
   </div>
   <div class="wrap">
@@ -572,7 +604,7 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
     <div class="orb" style="width:380px;height:380px;background:#B39DDB;top:-140px;right:-110px"></div>
     <div class="chip-shape" style="bottom:60px;left:3%"></div>
     <div class="ring" style="width:300px;height:300px;left:-130px;bottom:-90px"></div>
-    <svg class="wave" style="right:3%;top:26px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 0 75 35 T150 35 T225 35 T300 35" stroke="#2EE6D6" fill="none" stroke-width="2"/></svg>
+    <svg class="wave" style="right:3%;top:26px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 0 75 35 T150 35 T225 35 T300 35" stroke="#2EE6D6" fill="none" stroke-width="2"/></svg><div class="ghost lav" style="right:1%;bottom:-46px">02</div><div class="dots lav" style="width:192px;height:168px;right:2%;top:120px"></div><div class="cross lav" style="left:5%;top:52px"></div><div class="cross saf" style="right:38%;bottom:36px;width:20px;height:20px"></div><div class="bar" style="width:190px;left:2%;top:38%"></div><svg class="circuit" style="left:1%;bottom:14px" width="360" height="170" viewBox="0 0 360 170"><g fill="none"><path d="M0 140h110l36-44h96l32-40h86"/><path d="M0 78h74l30 30h88"/><circle cx="110" cy="140" r="6" fill="#4169E1"/><circle cx="242" cy="96" r="6" fill="#E07B12"/><circle cx="74" cy="78" r="6" fill="#7A4FB5"/></g></svg>
   </div>
   <div class="wrap">
     <div class="sec-head reveal">
@@ -586,9 +618,10 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
 
 <!-- CHIP LEVEL -->
 <section class="lift3" style="padding:26px 0 64px">
+  <div class="artifacts"><div class="orb" style="width:340px;height:340px;background:#E07B12;top:-160px;left:6%"></div><div class="ring" style="width:380px;height:380px;left:-170px;bottom:-190px"></div><div class="dots roy" style="width:216px;height:120px;right:3%;top:8px"></div><div class="cross roy" style="right:8%;bottom:22px"></div><div class="cross saf" style="left:38%;top:14px;width:20px;height:20px"></div><svg class="wave royal" style="left:2%;top:22px" width="380" height="84" viewBox="0 0 380 84"><path d="M0 42 Q48 2 95 42 T190 42 T285 42 T380 42" fill="none"/><path d="M0 66 Q48 30 95 66 T190 66 T285 66 T380 66" fill="none" opacity=".6"/></svg></div>
   <div class="wrap">
     <div class="chip-band reveal"><img class="chip-bg" src="https://images.unsplash.com/photo-1562408590-e32931084e23?q=80&w=1600&auto=format&fit=crop" alt="Close-up of a laptop motherboard circuit board" loading="lazy">
-      <div class="artifacts"><div class="ring" style="width:360px;height:360px;right:-120px;top:-160px"></div><div class="ghost" style="right:4%;bottom:-52px;font-size:8rem">µ</div></div>
+      <div class="artifacts"><div class="ring" style="width:360px;height:360px;right:-120px;top:-160px"></div><div class="ghost" style="right:4%;bottom:-52px;font-size:8rem">µ</div><div class="dots" style="width:168px;height:120px;left:14px;top:12px"></div><div class="cross saf" style="right:26%;top:18px"></div><svg class="circuit" style="left:0;bottom:0" width="330" height="130" viewBox="0 0 330 130"><g fill="none"><path d="M0 108h96l32-38h88l28-34h86"/><circle cx="96" cy="108" r="6" fill="#4169E1"/><circle cx="216" cy="70" r="6" fill="#7A4FB5"/></g></svg></div>
       <div style="position:relative;z-index:2">
         <span class="eyebrow" data-i18n="chipEyebrow">Chip-level repair</span>
         <h2 data-i18n="chipH">Dead motherboard? We repair the board, not just replace it.</h2>
@@ -610,7 +643,7 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
   <div class="artifacts">
     <div class="orb" style="width:300px;height:300px;background:#2EE6D6;bottom:-150px;right:8%;opacity:.28"></div>
     <div class="ghost" style="right:2%;top:-26px">4</div>
-    <svg class="circuit" style="left:3%;top:20px" width="240" height="120" viewBox="0 0 260 140"><g stroke="#B39DDB" fill="none"><path d="M0 30h90l28 34h80l24 30h38"/><circle cx="90" cy="30" r="4" fill="#B39DDB"/></g></svg>
+    <svg class="circuit" style="left:3%;top:20px" width="240" height="120" viewBox="0 0 260 140"><g stroke="#B39DDB" fill="none"><path d="M0 30h90l28 34h80l24 30h38"/><circle cx="90" cy="30" r="4" fill="#B39DDB"/></g></svg><div class="dots" style="width:192px;height:144px;right:2%;bottom:20px"></div><div class="ring" style="width:320px;height:320px;right:-140px;top:-120px"></div><div class="chip-shape" style="left:2%;bottom:44px"></div><div class="cross lav" style="left:46%;top:36px"></div><div class="cross saf" style="right:12%;bottom:64px;width:20px;height:20px"></div><svg class="wave" style="right:2%;bottom:16px" width="380" height="84" viewBox="0 0 380 84"><path d="M0 42 Q48 82 95 42 T190 42 T285 42 T380 42" fill="none"/><path d="M0 18 Q48 54 95 18 T190 18 T285 18 T380 18" fill="none" opacity=".6"/></svg>
   </div>
   <div class="wrap">
     <div class="sec-head reveal">
@@ -632,7 +665,7 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
     <div class="orb" style="width:360px;height:360px;background:#4169E1;top:-130px;left:38%"></div>
     <div class="ring" style="width:440px;height:440px;left:-190px;bottom:-190px"></div>
     <div class="chip-shape" style="top:54px;right:4%"></div>
-    <svg class="wave" style="left:4%;bottom:22px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 70 75 35 T150 35 T225 35 T300 35" stroke="#B39DDB" fill="none" stroke-width="2"/></svg>
+    <svg class="wave" style="left:4%;bottom:22px" width="300" height="70" viewBox="0 0 300 70"><path d="M0 35 Q40 70 75 35 T150 35 T225 35 T300 35" stroke="#B39DDB" fill="none" stroke-width="2"/></svg><div class="ghost" style="right:1%;top:-34px">05</div><div class="dots lav" style="width:216px;height:144px;left:2%;top:90px"></div><div class="arc" style="width:260px;height:260px;right:-120px;bottom:-110px"></div><div class="cross roy" style="right:6%;top:120px"></div><div class="cross saf" style="left:48%;bottom:30px;width:20px;height:20px"></div><div class="bar" style="width:170px;right:3%;top:44%"></div><svg class="circuit lav" style="right:1%;bottom:10px" width="350" height="165" viewBox="0 0 350 165"><g fill="none"><path d="M350 132H238l-36-42H104l-30-36H0"/><path d="M350 70h-82l-30 30h-92"/><circle cx="238" cy="132" r="6" fill="#E07B12"/><circle cx="104" cy="90" r="6" fill="#4169E1"/></g></svg>
   </div>
   <div class="wrap">
     <div class="sec-head reveal">
@@ -674,7 +707,7 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
 <section class="lift5" id="visit">
   <div class="artifacts">
     <div class="orb" style="width:320px;height:320px;background:#B39DDB;bottom:-150px;right:-70px"></div>
-    <div class="ghost" style="left:2%;top:-30px">⌖</div>
+    <div class="ghost" style="left:2%;top:-30px">⌖</div><div class="ring" style="width:400px;height:400px;left:-180px;bottom:-200px"></div><div class="dots" style="width:192px;height:144px;right:2%;top:24px"></div><div class="chip-shape" style="right:4%;bottom:52px"></div><div class="cross saf" style="left:6%;bottom:70px"></div><div class="cross lav" style="right:40%;top:34px;width:20px;height:20px"></div><svg class="circuit royal" style="right:2%;bottom:8px;top:auto" width="340" height="170" viewBox="0 0 340 170"><g fill="none"><path d="M340 30H230l-34 42H96l-30 38H0"/><path d="M340 96H268l-28 34H150"/><circle cx="230" cy="30" r="6" fill="#E07B12"/><circle cx="96" cy="72" r="6" fill="#4169E1"/><circle cx="268" cy="96" r="6" fill="#7A4FB5"/></g></svg>
   </div>
   <div class="wrap">
     <div class="sec-head reveal">
@@ -706,7 +739,7 @@ body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transit
           <circle cx="398" cy="168" r="17" fill="rgba(46,230,214,.28)"/>
           <path d="M398 138a21 21 0 1 1-21 21c0 15 21 34 21 34s21-19 21-34a21 21 0 0 0-21-21z" fill="#2EE6D6"/>
           <circle cx="398" cy="159" r="8" fill="#070B18"/>
-          <text x="398" y="222" text-anchor="middle" fill="#5A2D05" font-size="15" font-weight="600" font-family="Manrope,sans-serif">New Dak Bungalow Road</text>
+          <text x="348" y="222" text-anchor="middle" fill="#5A2D05" font-size="14" font-weight="700" font-family="Manrope,sans-serif">New Dak Bungalow Road</text>
           <text x="120" y="70" fill="rgba(90,45,5,.75)" font-size="13" font-family="Manrope,sans-serif">Patna</text>
         </svg>
       </div>
