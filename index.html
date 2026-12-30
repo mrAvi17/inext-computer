@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>I-Next Computer — Laptop Repair in Patna</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20240%20240%22%3E%0A%20%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22224%22%20height%3D%22224%22%20rx%3D%2252%22%20fill%3D%22%23070B20%22%2F%3E%0A%20%20%3Crect%20x%3D%228%22%20y%3D%228%22%20width%3D%22224%22%20height%3D%22224%22%20rx%3D%2252%22%20fill%3D%22none%22%20stroke%3D%22%232EE6D6%22%20stroke-width%3D%223%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M72%2078%20A58%2058%200%201%200%20168%2078%22%20fill%3D%22none%22%20stroke%3D%22%232EE6D6%22%20stroke-width%3D%2217%22%20stroke-linecap%3D%22butt%22%2F%3E%0A%20%20%3Crect%20x%3D%22110%22%20y%3D%2238%22%20width%3D%2220%22%20height%3D%2272%22%20rx%3D%2210%22%20fill%3D%22%23FFFFFF%22%2F%3E%0A%20%20%3Ctext%20x%3D%22120%22%20y%3D%22198%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%2C%20Helvetica%2C%20sans-serif%22%20font-size%3D%2231%22%20font-weight%3D%22800%22%20letter-spacing%3D%221%22%20fill%3D%22%23FFFFFF%22%3EI-NEXT%3C%2Ftext%3E%0A%20%20%3Crect%20x%3D%2282%22%20y%3D%22210%22%20width%3D%2276%22%20height%3D%224%22%20fill%3D%22%23B39DDB%22%2F%3E%0A%3C%2Fsvg%3E">
-<meta name="description" content="I-Next Computer, S.P. Verma Road, Patna. Laptop repair first: chip-level repair, screen, battery, SSD/RAM upgrades. Book a repair and track it live with your ticket code.">
+<meta name="description" content="I-Next Computer, New Dak Bungalow Road, Patna. Laptop repair first: chip-level repair, screen, battery, SSD/RAM upgrades. Book a repair and track it live with your ticket code.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
@@ -445,6 +445,40 @@ footer b{color:#fff!important}
 .marquee-track{color:#7A4A16}
 #publicView section[class*="lift"] .svc .ic{color:#4169E1;background:linear-gradient(140deg,#FFE4C7,#F3E9FF)}
 #publicView section[class*="lift"] .vrow{border-bottom-color:rgba(194,112,36,.25)}
+
+/* ===== colour mix, gradual hero transition, full-image fault cards, instagram orb ===== */
+.hero-shade{background:linear-gradient(92deg,rgba(5,8,26,.94) 0%,rgba(5,8,26,.84) 38%,rgba(10,17,48,.42) 68%,rgba(10,17,48,.22) 100%),linear-gradient(0deg,#FFF3DF 0%,rgba(255,217,176,.75) 7%,rgba(185,106,74,.55) 16%,rgba(58,35,64,.45) 26%,transparent 42%)}
+.marquee{background:linear-gradient(180deg,#FFE9D2,#F7E3EE 55%,#EFE4FF);border-block:1px solid rgba(194,112,36,.22)}
+.lift1{background:linear-gradient(180deg,#FFF3DF 0%,#FFE9D2 30%,#F9E8EF 72%,#F3E9FF 100%)}
+.lift2{background:linear-gradient(180deg,#F3E9FF 0%,#EFE4FF 34%,#FBE9E4 72%,#FFE9D2 100%)}
+.lift3{background:linear-gradient(180deg,#FFE9D2 0%,#FFDFC2 42%,#F7E3EE 100%)}
+.lift4{background:linear-gradient(180deg,#F7E3EE 0%,#F3E9FF 38%,#FFF0DC 78%,#FFE9D2 100%)}
+.lift5{background:linear-gradient(180deg,#FFE9D2 0%,#FFF3DF 40%,#EFE4FF 82%,#E9DFFF 100%)}
+#publicView section[class*="lift"]{border-top:0}
+footer{background:linear-gradient(180deg,#3A2340,#2A1B0E 42%,#1A1008)}
+/* full-bleed living fault cards */
+#publicView .fault-btn{position:relative;height:172px;padding:0;overflow:hidden;background:#1A1008}
+#publicView .fault-btn img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;animation:faultKen 9s ease-in-out infinite alternate;will-change:transform}
+#publicView .fault-btn:nth-child(2n) img{animation-duration:11s;animation-direction:alternate-reverse}
+#publicView .fault-btn:nth-child(3n) img{animation-duration:13s}
+#publicView .fault-btn:nth-child(4n) img{animation-delay:-4s}
+@keyframes faultKen{from{transform:scale(1.06) translate(0,0)}to{transform:scale(1.22) translate(-2.5%,-3%)}}
+#publicView .fault-btn::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(0deg,rgba(10,6,2,.82) 0%,rgba(10,6,2,.42) 42%,transparent 72%);pointer-events:none}
+#publicView .fault-btn .fb-label{position:absolute;left:0;right:0;bottom:0;z-index:2;display:block;padding:34px 14px 13px;text-align:left}
+#publicView .fault-btn .fb-label b{color:#fff;font-weight:800;font-size:1.02rem;line-height:1.25;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#publicView .fault-btn:hover img{animation-duration:3.2s;filter:saturate(1.12)}
+#publicView .fault-btn.active{border-color:#E07B12;box-shadow:0 0 0 2px rgba(224,123,18,.45),0 16px 34px rgba(160,90,20,.22)}
+#publicView .fault-btn.active::after{z-index:3}
+@media(max-width:760px){#publicView .fault-btn{height:138px}#publicView .fault-btn .fb-label b{font-size:.92rem}}
+@media(prefers-reduced-motion:reduce){#publicView .fault-btn img{animation:none}}
+/* 5-pill orb arc */
+body.orb-open .oa1{transform:translate(-6px,-82px) scale(1) rotate(0)}
+body.orb-open .oa2{transform:translate(-40px,-148px) scale(1) rotate(0)}
+body.orb-open .oa3{transform:translate(-86px,-212px) scale(1) rotate(0)}
+body.orb-open .oa4{transform:translate(-140px,-272px) scale(1) rotate(0)}
+body.orb-open .oa5{transform:translate(-202px,-326px) scale(1) rotate(0);transition-delay:.3s}
+.oa5 .oa-ic{background:linear-gradient(45deg,#FEDA75,#FA7E1E 32%,#D62976 58%,#962FBF 82%,#4F5BD5);color:#fff}
+@media(max-width:760px){body.orb-open .oa4{transform:translate(-112px,-272px) scale(1) rotate(0)}body.orb-open .oa5{transform:translate(-162px,-326px) scale(1) rotate(0)}}
 </style>
 </head>
 <body>
@@ -565,7 +599,7 @@ footer b{color:#fff!important}
         <div><b data-i18n="stat1b">Same day</b><span data-i18n="stat1">many common repairs</span></div>
         <div><b data-count="7">7</b><span data-i18n="stat2">live status stages on your ticket</span></div>
         <div><b data-i18n="stat3b">Estimate first</b><span data-i18n="stat3">work starts only after your approval</span></div>
-        <div><b>Patna</b><span data-i18n="stat4">S.P. Verma Road workshop</span></div>
+        <div><b>Patna</b><span data-i18n="stat4">New Dak Bungalow Road workshop</span></div>
       </div>
     </div>
   </div>
@@ -647,15 +681,15 @@ footer b{color:#fff!important}
       <span class="eyebrow" data-i18n="visitEyebrow">Visit the workshop</span>
       <h2 data-i18n="visitH">In the heart of Patna.</h2>
     </div>
-    <div class="img-banner reveal"><img src="https://azizitechnologies.ae/images/photos/home--cta-repair-1200.webp" alt="Customer handing over a laptop at a repair shop counter" loading="lazy"><div class="cap"><span data-i18n="visitCap">Walk in with your laptop</span><small data-i18n="visitCapSub">S.P. Verma Road, Patna — diagnosis and estimate at the counter</small></div></div>
+    <div class="img-banner reveal"><img src="https://azizitechnologies.ae/images/photos/home--cta-repair-1200.webp" alt="Customer handing over a laptop at a repair shop counter" loading="lazy"><div class="cap"><span data-i18n="visitCap">Walk in with your laptop</span><small data-i18n="visitCapSub">New Dak Bungalow Road, Patna — diagnosis and estimate at the counter</small></div></div>
     <div class="visit-grid reveal">
       <div class="card visit-info">
         <h3>I-Next Computer</h3>
-        <div class="vrow"><span class="ic">⌖</span><div><small data-i18n="address">Address</small><b>1st Floor, Charkothiya, S.P. Verma Road,<br>Patna, Bihar — 800001</b></div></div>
+        <div class="vrow"><span class="ic">⌖</span><div><small data-i18n="address">Address</small><b>1st Floor, Charkothiya, New Dak Bungalow Road,<br>Patna, Bihar — 800001</b></div></div>
         <div class="vrow"><span class="ic">☎</span><div><small data-i18n="phone">Phone / WhatsApp</small><b><a href="tel:+917909039179">+91 79090 39179</a></b></div></div>
         <div class="vrow"><span class="ic">✉</span><div><small>Email</small><b><a href="mailto:info@inextcomputer.in">info@inextcomputer.in</a></b></div></div>
         <div style="display:flex;gap:11px;flex-wrap:wrap;margin-top:22px">
-          <a class="btn btn-neon btn-sm" href="https://www.google.com/maps/search/?api=1&query=I-Next+Computer+S.P.+Verma+Road+Patna+800001" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
+          <a class="btn btn-neon btn-sm" href="https://www.google.com/maps/search/?api=1&query=I-Next+Computer+New+Dak+Bungalow+Road+Patna+800001" target="_blank" rel="noopener" data-i18n="directions">Get Directions</a>
           <a class="btn btn-ghost btn-sm" href="https://wa.me/917909039179" target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
@@ -672,7 +706,7 @@ footer b{color:#fff!important}
           <circle cx="398" cy="168" r="17" fill="rgba(46,230,214,.28)"/>
           <path d="M398 138a21 21 0 1 1-21 21c0 15 21 34 21 34s21-19 21-34a21 21 0 0 0-21-21z" fill="#2EE6D6"/>
           <circle cx="398" cy="159" r="8" fill="#070B18"/>
-          <text x="398" y="222" text-anchor="middle" fill="#5A2D05" font-size="15" font-weight="600" font-family="Manrope,sans-serif">S.P. Verma Road</text>
+          <text x="398" y="222" text-anchor="middle" fill="#5A2D05" font-size="15" font-weight="600" font-family="Manrope,sans-serif">New Dak Bungalow Road</text>
           <text x="120" y="70" fill="rgba(90,45,5,.75)" font-size="13" font-family="Manrope,sans-serif">Patna</text>
         </svg>
       </div>
@@ -700,6 +734,7 @@ footer b{color:#fff!important}
 
 <div class="orb-backdrop" id="orbBackdrop"></div>
 <div class="orb-wrap" id="orbWrap">
+  <a class="orb-action oa5" href="https://www.instagram.com/inextcomputer01/" target="_blank" rel="noopener"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg></span>Instagram</a>
   <a class="orb-action oa4" href="#tracking"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg></span><span data-i18n="navTrack">Track Repair</span></a>
   <a class="orb-action oa3" href="#booking"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><span data-i18n="bookRepair">Book a Repair</span></a>
   <a class="orb-action oa2" href="https://wa.me/917909039179?text=Hello%20I-Next%20Computer%2C%20I%20need%20laptop%20repair." target="_blank" rel="noopener"><span class="oa-ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3Z"/></svg></span>WhatsApp</a>
@@ -729,7 +764,7 @@ faultEyebrow:'Fault Finder',faultH:'What is your laptop doing?',faultP:'Pick the
 svcEyebrow:'Repair services',svcH:'Repair first. Sales when you need them.',svcP:'Indicative starting prices. Exact quote after a proper diagnosis — no surprise bills.',
 chipEyebrow:'Chip-level repair',chipH:'Dead motherboard? We repair the board, not just replace it.',
 chipP:'Short circuits, no-power faults, charging IC, BIOS and liquid damage — board-level diagnosis and component repair that can save you the cost of a full motherboard.',
-bookDiag:'Book a Diagnosis',stat1b:'Same day',stat1:'many common repairs',stat2:'live status stages on your ticket',stat3b:'Estimate first',stat3:'work starts only after your approval',stat4:'S.P. Verma Road workshop',
+bookDiag:'Book a Diagnosis',stat1b:'Same day',stat1:'many common repairs',stat2:'live status stages on your ticket',stat3b:'Estimate first',stat3:'work starts only after your approval',stat4:'New Dak Bungalow Road workshop',
 procEyebrow:'How it works',procH:'From drop-off to done, in the open.',
 step1h:'Book or walk in',step1p:'Book online, on WhatsApp, or just bring the laptop to the shop.',
 step2h:'Diagnosis & estimate',step2p:'We find the real fault and share a clear estimate. Nothing starts without your approval.',
@@ -741,7 +776,7 @@ ticketCode:'Ticket code',mobile:'Mobile number',trackBtn:'Track Repair',
 bookH:'Book a repair',bookP:'Tell us the problem. We will call or WhatsApp you to confirm.',
 yourName:'Your name',laptopModel:'Laptop brand & model',problem:'What is the problem?',bookBtn:'Request Repair Booking',
 visitEyebrow:'Visit the workshop',visitH:'In the heart of Patna.',address:'Address',phone:'Phone / WhatsApp',directions:'Get Directions',
-footLine:'Laptop repair, upgrades & sales — Patna',faultCap:'Real diagnosis, not guesswork',faultCapSub:'Board-level testing before any part is replaced',visitCap:'Walk in with your laptop',visitCapSub:'S.P. Verma Road, Patna — diagnosis and estimate at the counter',
+footLine:'Laptop repair, upgrades & sales — Patna',faultCap:'Real diagnosis, not guesswork',faultCapSub:'Board-level testing before any part is replaced',visitCap:'Walk in with your laptop',visitCapSub:'New Dak Bungalow Road, Patna — diagnosis and estimate at the counter',
 likelyFix:'Likely fix',indicativePrice:'Indicative price',typicalTime:'Typical time',bookThis:'Book this repair',
 indicativeNote:'Indicative only — exact price confirmed after diagnosis at the shop.',starting:'starting',
 trackNotFound:'Ticket not found. Please check the ticket code and mobile number.',enterValid:'Please enter a valid ticket code and 10-digit mobile number.',
@@ -756,7 +791,7 @@ faultEyebrow:'फॉल्ट फाइंडर',faultH:'आपका लैप
 svcEyebrow:'रिपेयर सेवाएँ',svcH:'पहले रिपेयर। बिक्री जब ज़रूरत हो।',svcP:'शुरुआती अनुमानित कीमतें। सही जाँच के बाद पक्का अनुमान — कोई सरप्राइज़ बिल नहीं।',
 chipEyebrow:'चिप-लेवल रिपेयर',chipH:'मदरबोर्ड बंद? हम बोर्ड ठीक करते हैं, सिर्फ़ बदलते नहीं।',
 chipP:'शॉर्ट सर्किट, पावर न आना, चार्जिंग IC, BIOS और पानी से खराबी — बोर्ड-लेवल जाँच और रिपेयर, जिससे पूरे मदरबोर्ड का खर्च बच सकता है।',
-bookDiag:'जाँच बुक करें',stat1b:'उसी दिन',stat1:'कई आम रिपेयर',stat2:'आपके टिकट पर लाइव स्टेज',stat3b:'पहले अनुमान',stat3:'आपकी मंज़ूरी के बाद ही काम शुरू',stat4:'S.P. Verma Road वर्कशॉप',
+bookDiag:'जाँच बुक करें',stat1b:'उसी दिन',stat1:'कई आम रिपेयर',stat2:'आपके टिकट पर लाइव स्टेज',stat3b:'पहले अनुमान',stat3:'आपकी मंज़ूरी के बाद ही काम शुरू',stat4:'New Dak Bungalow Road वर्कशॉप',
 procEyebrow:'कैसे काम करता है',procH:'देने से तैयार तक, सब आपके सामने।',
 step1h:'बुक करें या सीधे आएँ',step1p:'ऑनलाइन बुक करें, WhatsApp करें, या लैपटॉप दुकान पर ले आइए।',
 step2h:'जाँच और अनुमान',step2p:'असली खराबी ढूँढकर साफ़ अनुमान देते हैं। आपकी मंज़ूरी बिना कुछ शुरू नहीं होता।',
@@ -768,7 +803,7 @@ ticketCode:'टिकट कोड',mobile:'मोबाइल नंबर',tra
 bookH:'रिपेयर बुक करें',bookP:'समस्या बताइए। हम कॉल या WhatsApp करके पक्का करेंगे।',
 yourName:'आपका नाम',laptopModel:'लैपटॉप ब्रांड और मॉडल',problem:'समस्या क्या है?',bookBtn:'रिपेयर बुकिंग भेजें',
 visitEyebrow:'वर्कशॉप पर आएँ',visitH:'पटना के बीचों-बीच।',address:'पता',phone:'फ़ोन / WhatsApp',directions:'रास्ता देखें',
-footLine:'लैपटॉप रिपेयर, अपग्रेड और बिक्री — पटना',faultCap:'असली जाँच, अंदाज़ा नहीं',faultCapSub:'कोई पार्ट बदलने से पहले बोर्ड-लेवल टेस्टिंग',visitCap:'लैपटॉप लेकर सीधे आइए',visitCapSub:'S.P. Verma Road, Patna — काउंटर पर जाँच और अनुमान',
+footLine:'लैपटॉप रिपेयर, अपग्रेड और बिक्री — पटना',faultCap:'असली जाँच, अंदाज़ा नहीं',faultCapSub:'कोई पार्ट बदलने से पहले बोर्ड-लेवल टेस्टिंग',visitCap:'लैपटॉप लेकर सीधे आइए',visitCapSub:'New Dak Bungalow Road, Patna — काउंटर पर जाँच और अनुमान',
 likelyFix:'संभावित ठीक',indicativePrice:'अनुमानित कीमत',typicalTime:'आम समय',bookThis:'यह रिपेयर बुक करें',
 indicativeNote:'सिर्फ़ अनुमान है — पक्की कीमत दुकान पर जाँच के बाद तय होगी।',starting:'से शुरू',
 trackNotFound:'टिकट नहीं मिला। टिकट कोड और मोबाइल नंबर जाँचिए।',enterValid:'सही टिकट कोड और 10 अंकों का मोबाइल नंबर डालिए।',
@@ -824,8 +859,8 @@ function renderMarquee(){
   const seq=[...names,...names].map(n=>`<span>${esc(n)}</span>`).join('');
   $('#marqueeTrack').innerHTML=seq+seq;
 }
-const SVC_IMGS=["https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1555617981-dac3880eac6e?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1619489646924-b4fce76b1db5?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1618384887929-16ec33fab9ef?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=900&auto=format&fit=crop"];
-const SVC_ALTS=["Laptop screens with colourful displays", "Laptop on a desk ready for battery service", "Laptop charging on a desk", "Motherboard processor socket close-up", "Hand holding a fast external SSD drive", "Processor and memory slots for a RAM upgrade", "Laptop keyboard close-up", "Cooling fans inside a computer"];
+const SVC_IMGS=["https://images.unsplash.com/photo-1588508065123-287b28e013da?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1555617981-dac3880eac6e?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1619489646924-b4fce76b1db5?q=80&w=900&auto=format&fit=crop", "https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=900&auto=format&fit=crop", "https://www.storagereview.com/wp-content/uploads/2025/11/StorageReview-Dell-Pro-Max-16-AMD-08.jpg", "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=900&auto=format&fit=crop"];
+const SVC_ALTS=["Laptop screens with colourful displays", "Laptop on a desk ready for battery service", "Laptop charging on a desk", "Motherboard processor socket close-up", "Hand holding a fast external SSD drive", "Processor and memory slots for a RAM upgrade", "Laptop keyboard and touchpad top-down view", "Cooling fans inside a computer"];
 const FAULT_IMGS={black:["https://www.slashgear.com/img/gallery/windows-showing-a-black-screen-heres-how-to-fix-it/l-intro-1742898192.jpg","Laptop with a completely black, switched-off screen"],battery:["https://www.bringingyourtechtolife.com/wp-content/uploads/byt2l/svc-laptop-repair/svc-laptop-repair-battery-replacement.webp","Technician replacing a laptop battery"],heat:["https://images.unsplash.com/photo-1587202372634-32705e3bf49c?q=80&w=1200&auto=format&fit=crop","Cooling fans and heatsink inside a computer"],slow:["https://images.unsplash.com/photo-1591799264318-7e6ef8ddb7ea?q=80&w=1200&auto=format&fit=crop","Processor and memory slots for a speed upgrade"],keys:["https://images.unsplash.com/photo-1547394765-185e1e68f34e?q=80&w=1200&auto=format&fit=crop","Backlit laptop keyboard close-up"],charge:["https://spacehop.com/wp-content/uploads/2020/05/Depositphotos_359202468_s-2019.jpg","Laptop charger brick and plug connected to the laptop"],dead:["https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1200&auto=format&fit=crop","Dead motherboard under chip-level diagnosis"],hinge:["https://www.pcmarkservice.ro/media/images/196e911e-4d02-4175-8e0c-161b56aa762d/reparatii-balamale-laptop-1.webp","Broken laptop hinge mechanism close-up"]};
 function renderServices(){
   $('#svcGrid').innerHTML=S.services.map((s,i)=>`<div class="card svc">
@@ -1282,7 +1317,7 @@ function doPrint(title,bodyHtml){
   pa.className=S.paper==='A4'?'a4':'';
   pa.style.maxWidth=S.paper==='58'?'58mm':S.paper==='80'?'80mm':'none';
   pa.innerHTML=`<h2>I-Next Computer</h2>
-    <p style="text-align:center">1st Floor, Charkothiya, S.P. Verma Road, Patna 800001<br>Phone: 7909039179 · info@inextcomputer.in</p>
+    <p style="text-align:center">1st Floor, Charkothiya, New Dak Bungalow Road, Patna 800001<br>Phone: 7909039179 · info@inextcomputer.in</p>
     <hr><h3 style="text-align:center">${esc(title)}</h3>${bodyHtml}
     <hr><p style="text-align:center">Thank you for choosing I-Next Computer.</p>`;
   window.print();
